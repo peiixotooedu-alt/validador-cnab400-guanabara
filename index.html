@@ -953,27 +953,28 @@
   <div class="card">
     <div class="card-header"><h3 id="cn240Title">Cobrança CNAB 240</h3></div>
     <div class="cn240-body">
-      <p class="cn240-intro">Remessa (.REM) ou retorno (.RET) de cobrança · Banco Guanabara (612).</p>
-      <p class="cn240-source"><a href="https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20padrao%20CNAB240%20V%2011_0%20-%202026_09_11.pdf" target="_blank" rel="noopener noreferrer">Padrão FEBRABAN v11.0</a> · seções 2.2 e 3.2.2</p>
-      <aside class="cn240-notice"><strong>Validação de layout, não homologação.</strong> Não foi localizado um manual público de cobrança CNAB 240 do Guanabara. Confirme com o banco se o seu convênio aceita este formato e quais regras específicas se aplicam. O código 033 não substitui o 612 nos registros do arquivo.</aside>
+      <p class="cn240-intro">Remessa e retorno de cobrança · Perfil do correspondente Santander (033).</p>
+      <p class="cn240-source"><a href="https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-cob240ptbr/26-11-09_122825_h7815_layout_cobranca_cnab_240_posicoes_padrao_santander_multibanco_out_2026_v_8_6_portugues.pdf" target="_blank" rel="noopener noreferrer">Manual Santander H7815 v8.6 · Out/2026</a></p>
+      <aside class="cn240-notice"><strong>Validação de layout, não homologação.</strong> O CNAB 240 confere o código 033 nas posições 1–3. O CNAB 400 continua no padrão Guanabara (612). Antes de usar em produção, confirme o layout e os dados do convênio com o banco.</aside>
       <form id="cn240Params" class="cn240-params" autocomplete="off" aria-labelledby="cn240ParamsTitle">
         <div class="cn240-params-heading">
           <h4 id="cn240ParamsTitle">Parâmetros de validação</h4>
           <button class="btn btn-outline btn-sm" type="reset" id="cn240ParamsClear">Limpar parâmetros</button>
         </div>
-        <p class="field-hint cn240-params-desc">Preencha os dados esperados do cedente. Campos vazios não são comparados; o layout continua sendo validado.</p>
+        <p class="field-hint cn240-params-desc">Preencha apenas os dados que quer conferir. Campos vazios ou que não se aplicam ao tipo do arquivo não são comparados. O layout continua sendo validado.</p>
         <div class="cn240-params-grid">
           <div class="field cn240-wide"><label for="cn240Company">Razão social / nome</label><input id="cn240Company" name="company" placeholder="Ex.: EMPRESA LTDA" maxlength="30" spellcheck="false"><span class="field-hint">Até 30 caracteres · headers do arquivo e do lote</span></div>
           <div class="field cn240-wide"><label for="cn240Doc">CNPJ ou CPF</label><input id="cn240Doc" name="doc" placeholder="Com ou sem pontuação" maxlength="18" spellcheck="false" autocapitalize="characters"><span class="field-hint">Aceita CNPJ alfanumérico · headers do arquivo e do lote</span></div>
-          <div class="field cn240-wide"><label for="cn240Agreement">Código do convênio</label><input id="cn240Agreement" name="agreement" placeholder="Como informado pelo banco" maxlength="20" spellcheck="false"><span class="field-hint">Até 20 caracteres · headers do arquivo e do lote</span></div>
-          <div class="field cn240-wide"><label for="cn240Wallet">Carteira (código FEBRABAN)</label><select id="cn240Wallet" name="wallet"><option value="">Não conferir carteira</option><option value="1">1 · Simples</option><option value="2">2 · Vinculada</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Vendor</option><option value="6">6 · Cessão</option></select><span class="field-hint">Segmento P (remessa) / T (retorno)</span></div>
-          <div class="field"><label for="cn240Agency">Agência</label><input id="cn240Agency" name="agency" placeholder="Até 5 dígitos" maxlength="5" inputmode="numeric" pattern="[0-9]{1,5}"></div>
-          <div class="field"><label for="cn240AgencyDV">DV da agência</label><input id="cn240AgencyDV" name="agencyDV" maxlength="1" autocapitalize="characters" pattern="[A-Za-z0-9]"></div>
-          <div class="field"><label for="cn240Account">Conta</label><input id="cn240Account" name="account" placeholder="Até 12 dígitos" maxlength="12" inputmode="numeric" pattern="[0-9]{1,12}"></div>
-          <div class="field"><label for="cn240AccountDV">DV da conta</label><input id="cn240AccountDV" name="accountDV" maxlength="1" autocapitalize="characters" pattern="[A-Za-z0-9]"></div>
-          <div class="field cn240-wide"><label for="cn240CombinedDV">DV conjunto da agência/conta</label><input id="cn240CombinedDV" name="combinedDV" maxlength="1" autocapitalize="characters" pattern="[A-Za-z0-9]" placeholder="Só se o banco informar"></div>
+          <div class="field cn240-wide"><label for="cn240Transmission">Código de transmissão</label><input id="cn240Transmission" name="transmission" placeholder="Conforme informado pelo Santander" maxlength="15" inputmode="numeric" pattern="[0-9]{15}"><span class="field-hint">15 dígitos · headers da remessa</span></div>
+          <div class="field cn240-wide"><label for="cn240Beneficiary">Código do beneficiário</label><input id="cn240Beneficiary" name="beneficiary" placeholder="Até 9 dígitos" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}"><span class="field-hint">9 posições · headers do retorno</span></div>
+          <div class="field cn240-wide"><label for="cn240WalletR">Carteira na remessa</label><select id="cn240WalletR" name="walletR"><option value="">Não conferir carteira</option><option value="1">1 · Simples</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Simples rápida com registro</option><option value="6">6 · Caucionada rápida</option><option value="7">7 · Transferência sem devolução (descontinuada)</option><option value="8">8 · Cessão</option><option value="9">9 · Transferência com devolução</option><option value="B">B · Simples sem registro (pré-impresso / sem pré-impresso)</option></select><span class="field-hint">Segmento P · posição 58</span></div>
+          <div class="field cn240-wide"><label for="cn240WalletT">Carteira no retorno</label><select id="cn240WalletT" name="walletT"><option value="">Não conferir carteira</option><option value="1">1 · Simples sem registro</option><option value="2">2 · Simples com registro</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Simples rápida com registro (pré-impresso)</option><option value="6">6 · Caucionada rápida</option><option value="7">7 · Transferência sem devolução (descontinuada)</option><option value="8">8 · Cessão</option><option value="9">9 · Transferência com devolução</option><option value="B">B · Simples sem registro (pré-impresso / sem pré-impresso)</option></select><span class="field-hint">Segmento T · posição 54</span></div>
+          <div class="field"><label for="cn240Agency">Agência</label><input id="cn240Agency" name="agency" placeholder="Até 4 dígitos" maxlength="4" inputmode="numeric" pattern="[0-9]{1,4}"></div>
+          <div class="field"><label for="cn240AgencyDV">DV da agência</label><input id="cn240AgencyDV" name="agencyDV" maxlength="1" inputmode="numeric" pattern="[0-9]"></div>
+          <div class="field"><label for="cn240Account">Conta corrente</label><input id="cn240Account" name="account" placeholder="Até 9 dígitos" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}"></div>
+          <div class="field"><label for="cn240AccountDV">DV da conta</label><input id="cn240AccountDV" name="accountDV" maxlength="1" inputmode="numeric" pattern="[0-9]"></div>
         </div>
-        <p class="field-hint cn240-params-desc">Agência, conta e DVs: headers e segmentos P/T. Zeros à esquerda são completados para agência e conta.</p>
+        <p class="field-hint cn240-params-desc">Agência, conta e DVs: segmento P na remessa; headers e segmento T no retorno. Agência, conta e código do beneficiário recebem zeros à esquerda se necessário.</p>
       </form>
       <div class="drop-zone cn240-drop" id="cn240Drop">
         <div class="drop-title">Arraste ou escolha o arquivo</div>
@@ -989,7 +990,7 @@
     </div>
   </div>
   <section id="cn240Result" aria-labelledby="cn240Status" hidden>
-    <h2 id="cn240PrintHeader">Banco Guanabara (612) · Relatório de Cobrança CNAB 240</h2>
+    <h2 id="cn240PrintHeader">Banco Guanabara · Relatório CNAB 240 · Santander (033)</h2>
     <div class="card cn240-outcome" id="cn240Outcome">
       <h3 id="cn240Status" tabindex="-1"></h3>
       <p id="cn240Explanation"></p>
@@ -4002,302 +4003,343 @@ window.addEventListener('DOMContentLoaded', function() { registrarCamposBlur(); 
 setTimeout(registrarCamposBlur, 500);
 </script>
 <script>
-/* CNAB 240: FEBRABAN v11.0 (11/09/2026), sections 2.2 and 3.2.2.
-   This profile identifies bank 612 but does not claim bank homologation. */
+/* Layout de Cobrança Santander H7815 v8.6, Out/2026. Posições inclusivas, base 1. */
 const CN240 = (() => {
-  const BANK = '612';
-  const MAX_ISSUES = 2000;
-  const NUM = /^\d+$/;
-  const ALPHA = /^[\x20-\x7e\u00a0-\u00ff\u0152\u0153\u0160\u0161\u0178\u017d\u017e\u0192\u02c6\u02dc\u2013-\u2022\u2026\u2030\u2039\u203a\u20ac\u2122]+$/u;
-  const UF = new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '));
-  const REM_MOV = new Set('01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 30 31 33 34 35 40 41 42 43 44 45 46 47 48 49 61 65 66 67 68'.split(' '));
-  const RET_MOV = new Set("02 03 04 05 06 07 08 09 11 12 13 14 15 17 19 20 23 24 25 26 27 28 29 30 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 63 64 65 68 69 70 71 72 74 75 76 77 78 93 94 95 96".split(" "));
-  const Y_REM = new Set('01 03 04 50 51 52 53 54 55'.split(' '));
-  const Y_RET = new Set('01 03 04 05 50 51 52 53 56'.split(' '));
-  const TYPES = { '0':'Header de arquivo', '1':'Header de lote', '3':'Detalhe', '5':'Trailer de lote', '9':'Trailer de arquivo' };
-  // Positional fields, inclusive and one-based. n: digits; a: text; b: spaces;
-  // t: required text; d: real DDMMAAAA; o: real DDMMAAAA or zeros.
-  const HF = [
-    [9,17,'b','Reserva FEBRABAN'], [33,52,'a','Convênio'], [53,57,'n','Agência'],
-    [58,58,'a','DV da agência'], [59,70,'n','Conta'], [71,71,'a','DV da conta'], [72,72,'a','DV agência/conta'],
-    [73,102,'t','Nome da empresa'], [133,142,'b','Reserva FEBRABAN'], [144,151,'d','Data de geração'],
-    [158,163,'n','Sequência do arquivo'], [167,171,'n','Densidade'], [172,191,'a','Reserva do banco'],
-    [192,211,'a','Reserva da empresa'], [212,240,'b','Reserva FEBRABAN']
-  ];
-  const HL = [
-    [12,13,'b','Reserva FEBRABAN'], [17,17,'b','Reserva FEBRABAN'], [34,53,'a','Convênio'],
-    [54,58,'n','Agência'], [59,59,'a','DV da agência'], [60,71,'n','Conta'], [72,72,'a','DV da conta'],
-    [73,73,'a','DV agência/conta'], [74,103,'t','Nome da empresa'], [104,143,'a','Mensagem 1'],
-    [144,183,'a','Mensagem 2'], [184,191,'n','Número da remessa/retorno'], [192,199,'d','Data de gravação'],
-    [200,207,'o','Data de crédito'], [208,240,'b','Reserva FEBRABAN']
-  ];
-  const P = [
-    [18,22,'n','Agência do beneficiário'], [23,23,'a','DV da agência'], [24,35,'n','Conta do beneficiário'],
-    [36,36,'a','DV da conta'], [37,37,'a','DV agência/conta'], [38,57,'t','Nosso Número'], [58,58,'n','Carteira'],
-    [59,59,'n','Forma de cadastramento'], [60,60,'a','Tipo de documento'], [61,61,'n','Emissão do boleto'],
-    [62,62,'a','Distribuição'], [63,77,'a','Número do documento'], [78,85,'o','Vencimento'], [86,100,'n','Valor nominal'],
-    [101,105,'n','Agência cobradora'], [106,106,'a','DV da agência cobradora'], [107,108,'n','Espécie do título'],
-    [109,109,'a','Aceite'], [110,117,'o','Data de emissão'], [118,118,'n','Código de juros'], [119,126,'o','Data dos juros'],
-    [127,141,'n','Valor/taxa dos juros'], [142,142,'n','Código do desconto 1'], [143,150,'o','Data do desconto 1'],
-    [151,165,'n','Valor do desconto 1'], [166,180,'n','IOF'], [181,195,'n','Abatimento'], [196,220,'a','Uso da empresa'],
-    [221,221,'n','Código de protesto'], [222,223,'n','Prazo de protesto'], [224,224,'n','Código de baixa'],
-    [225,227,'a','Prazo de baixa'], [228,229,'n','Moeda'], [230,239,'n','Contrato'], [240,240,'a','Uso livre/pagamento parcial']
-  ];
-  const Q = [
-    [34,73,'t','Nome do pagador'], [74,113,'a','Endereço do pagador'], [114,128,'a','Bairro'], [129,133,'n','CEP'],
-    [134,136,'n','Sufixo do CEP'], [137,151,'a','Cidade'], [152,153,'a','UF'], [170,209,'a','Nome do beneficiário final'],
-    [210,212,'n','Banco correspondente'], [213,232,'a','Nosso Número do correspondente'], [233,240,'b','Reserva FEBRABAN']
-  ];
-  const R = [
-    [18,18,'n','Código do desconto 2'], [19,26,'o','Data do desconto 2'], [27,41,'n','Valor do desconto 2'],
-    [42,42,'n','Código do desconto 3'], [43,50,'o','Data do desconto 3'], [51,65,'n','Valor do desconto 3'],
-    [66,66,'a','Código da multa'], [67,74,'o','Data da multa'], [75,89,'n','Valor/taxa da multa'],
-    [90,99,'a','Informação ao pagador'], [100,139,'a','Mensagem 3'], [140,179,'a','Mensagem 4'],
-    [180,199,'b','Reserva FEBRABAN'], [200,207,'n','Ocorrência do pagador'], [208,210,'n','Banco para débito'],
-    [211,215,'n','Agência para débito'], [216,216,'a','DV da agência'], [217,228,'n','Conta para débito'],
-    [229,229,'a','DV da conta'], [230,230,'a','DV agência/conta'], [231,231,'n','Aviso de débito'], [232,240,'b','Reserva FEBRABAN']
-  ];
-  const T = [
-    [18,22,'n','Agência do beneficiário'], [23,23,'n','DV da agência'], [24,35,'n','Conta do beneficiário'],
-    [36,36,'n','DV da conta'], [37,37,'n','DV agência/conta'], [38,57,'t','Nosso Número'], [58,58,'n','Carteira'],
-    [59,73,'a','Número do documento'], [74,81,'o','Vencimento'], [82,96,'n','Valor nominal'],
-    [97,99,'n','Banco cobrador/recebedor'], [100,104,'n','Agência cobradora/recebedora'], [105,105,'n','DV da agência'],
-    [106,130,'a','Uso da empresa'], [131,132,'n','Moeda'], [149,188,'a','Nome do pagador'], [189,198,'n','Contrato'],
-    [199,213,'n','Tarifas/custas'], [214,223,'a','Motivo da ocorrência'], [224,240,'b','Reserva FEBRABAN']
-  ];
-  const U = [
-    [18,32,'n','Acréscimos'], [33,47,'n','Desconto'], [48,62,'n','Abatimento'], [63,77,'n','IOF'], [78,92,'n','Valor pago'],
-    [93,107,'n','Valor líquido'], [108,122,'n','Outras despesas'], [123,137,'n','Outros créditos'], [138,145,'o','Data da ocorrência'],
-    [146,153,'o','Data de crédito'], [154,157,'a','Código da ocorrência'], [158,165,'a','Data da ocorrência do pagador'],
-    [166,180,'n','Valor da ocorrência'], [181,210,'a','Complemento da ocorrência'], [211,213,'n','Banco correspondente'],
-    [214,233,'n','Nosso Número do correspondente'], [234,240,'b','Reserva FEBRABAN']
-  ];
-  const X03 = [[18,67,'a','Chave do documento fiscal'], [68,82,'n','CBS informado'], [83,97,'n','IBS informado'],
-    [98,112,'n','CBS corrigido'], [113,127,'n','IBS corrigido'], [128,142,'n','CBS em aberto'], [143,157,'n','IBS em aberto'],
-    [158,172,'n','CBS segregado'], [173,187,'n','IBS segregado'], [188,222,'a','ID Split'], [223,225,'n','Tipo ID Split'], [226,240,'b','Reserva FEBRABAN']];
-  const X04 = [[18,32,'n','Valor pago sem CBS/IBS'], [33,47,'n','Valor repassado ao novo titular'],
-    [48,62,'n','Valor residual'], [63,240,'b','Reserva FEBRABAN']];
-  const TL = [[9,17,'b','Reserva FEBRABAN'], [24,29,'n','Quantidade: cobrança simples'], [30,46,'n','Valor: cobrança simples'],
-    [47,52,'n','Quantidade: cobrança vinculada'], [53,69,'n','Valor: cobrança vinculada'], [70,75,'n','Quantidade: cobrança caucionada'],
-    [76,92,'n','Valor: cobrança caucionada'], [93,98,'n','Quantidade: cobrança descontada'], [99,115,'n','Valor: cobrança descontada'],
-    [116,123,'a','Aviso de lançamento'], [124,240,'b','Reserva FEBRABAN']];
+  const BANK='033', MAX_ISSUES=2000;
+  const NUM=/^[0-9]+$/, ASCII=/^[\x20-\x7e]+$/, ALPHA=/^[\x20-\x60\x7b-\x7e]+$/;
+  const UF='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+  const REM_MOV='01 02 04 05 06 07 08 09 10 11 12 15 16 17 18 31 47 48 49 65 66 67 98'.split(' ');
+  const RET_MOV='02 03 04 05 06 08 09 11 12 13 14 17 19 20 23 24 25 26 27 28 29 30 32 40 51 52 53 57 58 61 68 69 70 71 72 74 75 76 77 78 80 81 82 83 84 90 91 92 93 94 98 A4'.split(' ');
+  const WALLET_R='1 3 4 5 6 7 8 9 B'.split(' '), WALLET_T='1 2 3 4 5 6 7 8 9 B'.split(' ');
+  const TYPES={'0':'Header de arquivo','1':'Header de lote','3':'Detalhe','5':'Trailer de lote','9':'Trailer de arquivo'};
+  // n: digits; a/t: optional/required uppercase text; c: printable case-sensitive text
+  // (Pix, URLs, e-mail); b: spaces; d: date; o: date or zeros.
+  const HF=[[9,16,'b','Reserva do banco'],[73,102,'t','Nome da empresa'],[133,142,'b','Reserva do banco'],
+    [144,151,'d','Data de geração'],[152,157,'b','Reserva do banco'],[158,163,'n','Sequência do arquivo'],[167,240,'b','Reserva do banco']];
+  const HFR=[[33,47,'n','Código de transmissão'],[48,72,'b','Reserva do banco']];
+  const HFT=[[33,36,'n','Agência'],[37,37,'n','DV da agência'],[38,46,'n','Conta corrente'],[47,47,'n','DV da conta'],
+    [48,52,'b','Reserva do banco'],[53,61,'n','Código do beneficiário'],[62,72,'b','Reserva do banco']];
+  const HL=[[12,13,'b','Reserva do banco'],[17,17,'b','Reserva do banco'],[74,103,'t','Nome da empresa / beneficiário'],
+    [184,191,'n','Número da remessa/retorno'],[192,199,'d','Data de gravação'],[200,240,'b','Reserva do banco']];
+  const HLR=[[34,53,'b','Reserva do banco'],[54,68,'n','Código de transmissão'],[69,73,'b','Reserva do banco'],[104,143,'a','Mensagem 1'],[144,183,'a','Mensagem 2']];
+  const HLT=[[34,42,'n','Código do beneficiário'],[43,53,'b','Reserva do banco'],[54,57,'n','Agência'],[58,58,'n','DV da agência'],
+    [59,67,'n','Conta corrente'],[68,68,'n','DV da conta'],[69,73,'b','Reserva do banco'],[104,183,'b','Reserva do banco']];
+  const ACCOUNT=[[0,3,'n','Agência'],[4,4,'n','DV da agência'],[5,13,'n','Conta corrente'],[14,14,'n','DV da conta']];
+  const P=[[33,41,'n','Conta cobrança / destinatária FIDC'],[42,42,'n','DV conta cobrança / destinatária FIDC'],[43,44,'b','Reserva do banco'],
+    [45,57,'n','Nosso Número'],[58,58,'a','Tipo de cobrança'],[59,59,'n','Forma de cadastramento'],[60,60,'n','Tipo de documento'],[61,62,'b','Reserva do banco'],
+    [63,77,'a','Seu número'],[78,85,'o','Vencimento'],[86,100,'n','Valor nominal'],[101,104,'n','Agência cobradora FIDC'],[105,105,'n','DV agência FIDC'],
+    [106,106,'b','Reserva do banco'],[107,108,'n','Espécie do boleto'],[109,109,'a','Aceite'],[110,117,'o','Emissão'],
+    [118,118,'n','Código de juros'],[119,126,'o','Data dos juros'],[127,141,'n','Valor ou taxa dos juros'],
+    [142,142,'n','Código do desconto 1'],[143,150,'o','Data do desconto 1'],[151,165,'n','Valor do desconto 1'],[166,180,'n','IOF (5 decimais)'],
+    [181,195,'n','Abatimento'],[196,220,'a','Identificação na empresa'],[221,221,'n','Código de protesto'],[222,223,'n','Prazo de protesto'],
+    [224,224,'n','Código de baixa'],[226,227,'n','Prazo de baixa'],[228,229,'n','Moeda'],[230,240,'b','Reserva do banco']];
+  const Q=[[34,73,'t','Nome do pagador'],[74,113,'t','Endereço do pagador'],[114,128,'t','Bairro do pagador'],[129,133,'n','CEP'],
+    [134,136,'n','Sufixo do CEP'],[137,151,'t','Cidade do pagador'],[152,153,'a','UF do pagador'],[170,209,'a','Nome do beneficiário final'],
+    [210,212,'n','Reserva do banco'],[213,215,'n','Reserva do banco'],[216,218,'n','Reserva do banco'],[219,221,'n','Reserva do banco'],[222,240,'b','Reserva do banco']];
+  const R=[[18,18,'n','Código do desconto 2'],[19,26,'o','Data do desconto 2'],[27,41,'n','Valor do desconto 2'],[42,42,'n','Código do desconto 3'],
+    [43,50,'o','Data do desconto 3'],[51,65,'n','Valor do desconto 3'],[66,66,'n','Código da multa'],[67,74,'o','Data da multa'],[75,89,'n','Valor ou taxa da multa'],
+    [90,99,'b','Reserva do banco'],[100,139,'a','Mensagem 3'],[140,179,'a','Mensagem 4'],[180,240,'b','Reserva do banco']];
+  const T=[[33,40,'b','Reserva do banco'],[41,53,'n','Nosso Número'],[55,69,'a','Seu número'],[70,77,'o','Vencimento'],[78,92,'n','Valor nominal'],
+    [93,95,'n','Banco cobrador/recebedor'],[96,99,'n','Agência cobradora/recebedora'],[100,100,'n','DV da agência cobradora/recebedora'],
+    [101,125,'a','Identificação na empresa'],[126,127,'n','Moeda'],[144,183,'a','Nome do pagador'],[184,193,'a','Conta cobrança'],
+    [194,208,'n','Tarifas/custas'],[209,218,'a','Identificações da ocorrência'],[219,240,'a','Reserva do banco']];
+  const U=[[18,32,'n','Juros/multa/encargos'],[33,47,'n','Desconto'],[48,62,'n','Abatimento'],[63,77,'n','IOF'],[78,92,'n','Valor pago'],
+    [93,107,'n','Valor líquido'],[108,122,'n','Outras despesas'],[123,137,'n','Outros créditos'],[138,145,'o','Data da ocorrência'],[146,153,'o','Data do crédito'],
+    [154,157,'n','Código da ocorrência do pagador'],[158,165,'o','Data da ocorrência do pagador'],[166,180,'n','Valor da ocorrência do pagador'],
+    [181,210,'a','Complemento da ocorrência'],[211,213,'n','Banco correspondente na compensação'],[214,240,'b','Reserva']];
+  const TL_T=[[24,29,'n','Quantidade: cobrança simples'],[30,46,'n','Valor: cobrança simples'],[47,52,'n','Quantidade: cobrança vinculada'],
+    [53,69,'n','Valor: cobrança vinculada'],[70,75,'n','Quantidade: cobrança caucionada'],[76,92,'n','Valor: cobrança caucionada'],
+    [93,98,'n','Quantidade: cobrança descontada'],[99,115,'n','Valor: cobrança descontada'],[116,123,'a','Aviso de lançamento'],[124,240,'b','Reserva do banco']];
+  const Y03=[[20,80,'b','Reserva do banco'],[81,81,'a','Tipo da chave Pix'],[82,158,'c','Chave Pix / URL do QR Code'],[159,193,'c','TXID'],[194,240,'b','Reserva do banco']];
+  const Y01=[[36,75,'t','Nome do beneficiário final'],[76,115,'t','Endereço do beneficiário final'],[116,130,'t','Bairro do beneficiário final'],
+    [131,135,'n','CEP do beneficiário final'],[136,138,'n','Sufixo do CEP'],[139,153,'t','Cidade do beneficiário final'],[156,240,'b','Reserva do banco']];
+  const Y54=[[20,21,'n','Tipo de ativo'],[22,23,'a','Tipo de vinculação'],[24,43,'a','ID do ativo'],[44,63,'a','Seu número do ativo'],
+    [64,66,'a','Número da parcela'],[67,69,'a','Total de parcelas'],[70,71,'a','Tipo de duplicata'],[72,131,'a','Número da fatura'],[132,146,'n','Valor da fatura'],
+    [147,154,'n','CEP da praça de pagamento'],[155,156,'a','Tipo de documento fiscal'],[157,206,'a','Chave de acesso DANFE NF'],
+    [207,221,'a','Número do documento fiscal'],[222,240,'a','Reserva do banco']];
+  const Y55=[[20,119,'c','E-mail de contato'],[120,130,'n','Telefone de contato'],[131,170,'t','Nome do responsável'],[171,181,'n','CPF do responsável'],[182,240,'a','Reserva do banco']];
+  const Y56=[[20,21,'n','Tipo de ativo'],[22,41,'a','ID do ativo'],[42,61,'a','Seu número do ativo'],[62,63,'a','Tipo de duplicata'],
+    [64,66,'a','Número da parcela'],[67,69,'a','Total de parcelas'],[70,83,'a','Escrituradora/registradora'],[84,102,'a','ID do boleto'],[103,105,'n','Banco destinatário'],
+    [106,145,'a','Nome do credor'],[146,159,'a','Documento do credor'],[160,199,'a','Endereço do credor'],[200,214,'a','Bairro do credor'],[215,219,'n','CEP do credor'],
+    [220,222,'n','Sufixo do CEP do credor'],[223,237,'a','Cidade do credor'],[238,239,'a','UF do credor'],[240,240,'a','Reserva do banco']];
+  const dateKey=s=>s.slice(4)+s.slice(2,4)+s.slice(0,2);
   function date(s) {
-    if (!/^\d{8}$/.test(s) || +s.slice(4) < 1000) return false;
-    const d = +s.slice(0,2), m = +s.slice(2,4), y = +s.slice(4);
-    const test = new Date(Date.UTC(y,m-1,d));
-    return test.getUTCMonth() === m-1 && test.getUTCDate() === d && test.getUTCFullYear() === y;
+    if (!/^\d{8}$/.test(s) || +s.slice(4)<1000) return false;
+    const d=+s.slice(0,2),m=+s.slice(2,4),y=+s.slice(4),x=new Date(Date.UTC(y,m-1,d));
+    return x.getUTCFullYear()===y && x.getUTCMonth()===m-1 && x.getUTCDate()===d;
   }
-  const checks = {n:NUM.test.bind(NUM), a:ALPHA.test.bind(ALPHA), b:s=>/^ +$/.test(s),
-    t:s=>ALPHA.test(s)&&s.trim().length>0, d:date, o:s=>s==='00000000'||date(s)};
-  const expected = {n:'Somente dígitos, com zeros à esquerda',a:'Texto sem caracteres de controle',b:'Somente espaços',
-    t:'Texto obrigatório',d:'Data válida (DDMMAAAA)',o:'Data válida (DDMMAAAA) ou zeros'};
-  const split = text => text.split(/\r\n|\r|\n/);
-  const z = (n,width) => String(n).padStart(width,'0');
-  const companyKey=s=>s.trim().toUpperCase().replace(/ +/g,' ');
+  const checks={n:s=>NUM.test(s),a:s=>ALPHA.test(s),b:s=>/^ +$/.test(s),t:s=>ALPHA.test(s)&&!!s.trim(),c:s=>ASCII.test(s),d:date,o:s=>s==='00000000'||date(s)};
+  const expected={n:'Somente dígitos, com zeros à esquerda',a:'Texto em maiúsculas, sem acentos',b:'Somente espaços',
+    t:'Texto obrigatório em maiúsculas, sem acentos',c:'Texto ASCII',d:'Data válida (DDMMAAAA)',o:'Data válida (DDMMAAAA) ou zeros'};
+  const z=(value,width)=>String(value).padStart(width,'0');
+  const companyKey=s=>s.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/ +/g,' ');
   const documentKey=s=>s.trim().toUpperCase().replace(/[.\/\- ]/g,'');
-  function validate(input, params={}) {
-    // The standard uses fixed positions. Do not trim, normalize, or drop interior blank records.
-    const lines = split(input);
-    if (lines.at(-1) === '') lines.pop();
-    let line = '', row = 0, typ = 'Arquivo', mode = '', count = 0, matches = 0, errors = 0, partial = 0;
-    let batch = null, done = false, titles = 0, details = 0;
-    let paramChecks=0, paramErrors=0;
-    const issues = [];
-    const at = (a,b) => line.slice(a-1,b);
-    function record(ok, label, a, b, want, got=at(a,b), kind='ERRO', issueRow=row, issueType=typ) {
-      if (ok) { matches++; return; }
-      if (kind === 'ERRO') errors++; else partial++;
-      if (issues.length >= MAX_ISSUES) return;
-      issues.push({linhaArquivo:issueRow,posicao:a==null?'—':a===b?String(a):`${a}-${b}`,tipoRegistro:issueType,
-        campo:label,valorEsperado:want,valorEncontrado:got || '(vazio)',status:kind});
+  function docDV(id) {
+    if (/^(.)\1+$/.test(id)) return false;
+    if (id.length===11) {
+      const digit=n=>{const r=Array.from(id.slice(0,n),(c,i)=>Number(c)*(n+1-i)).reduce((a,b)=>a+b,0)*10%11;return r===10?0:r;};
+      return digit(9)===+id[9] && digit(10)===+id[10];
     }
-    const eq = (a,b,w,label) => record(at(a,b)===w,label,a,b,w);
-    const set = (a,b,valid,label,want=valid.join(' / ')) => record(valid.includes(at(a,b)),label,a,b,want);
-    const fields = (schema) => schema.forEach(([a,b,test,label]) => record(checks[test](at(a,b)),label,a,b,expected[test]));
-    function doc(type,start,end,label,optional=false) {
-      const kind = at(type,type), raw = at(start,end), w=end-start+1;
-      set(type,type,optional ? ['0','1','2'] : ['1','2'],`Tipo de inscrição: ${label}`);
-      const cpf = new RegExp(`^0{${w-11}}[0-9]{11}$`);
-      const id = raw.slice(0,14);
-      // G006, CNPJ left-aligned in the fifteen-position record; CPF remains zero-filled on the left.
-      const cnpj = /^[A-Z0-9]{12}[0-9]{2}$/.test(id) && (w===14 || raw[14]===' ') && !/^0{14}$/.test(id);
-      const blank = new RegExp(`^0{${w}}$`).test(raw);
-      record((kind==='1' && cpf.test(raw) && !blank) || (kind==='2' && cnpj) || (kind==='0' && optional && blank),
-        `Número de inscrição: ${label}`,start,end,'CPF numérico com zeros à esquerda, CNPJ de 14 caracteres ou zeros quando não informado');
+    const digit=n=>{const r=Array.from(id.slice(0,n),(c,i)=>(c.charCodeAt(0)-48)*(2+(n-i-1)%8)).reduce((a,b)=>a+b,0)%11;return r<2?0:11-r;};
+    return digit(12)===+id[12] && digit(13)===+id[13];
+  }
+  function validate(input,params={}) {
+    const lines=input.split(/\r\n|\r|\n/);
+    if (lines.at(-1)==='') lines.pop();
+    const issues=[];
+    let line='',row=0,typ='Arquivo',mode='',header=null,lots=0,batch=null,done=false,titles=0,details=0;
+    let matches=0,errors=0,partial=0,paramChecks=0,paramErrors=0;
+    const at=(a,b)=>line.slice(a-1,b);
+    function record(ok,label,a,b,want,got=at(a,b),kind='ERRO',issueRow=row,issueType=typ) {
+      if(ok){matches++;return;}
+      if(kind==='ERRO') errors++; else partial++;
+      if(issues.length<MAX_ISSUES) issues.push({linhaArquivo:issueRow,posicao:a==null?'—':a===b?String(a):`${a}-${b}`,tipoRegistro:issueType,
+        campo:label,valorEsperado:want,valorEncontrado:got.trim()?got:'(vazio / espaços)',status:kind});
+    }
+    const eq=(a,b,v,label)=>record(at(a,b)===v,label,a,b,v);
+    const set=(a,b,list,label,want=list.join(' / '))=>record(list.includes(at(a,b)),label,a,b,want);
+    const fields=schema=>schema.forEach(([a,b,test,label])=>record(checks[test](at(a,b)),label,a,b,expected[test]));
+    const coverage=(label,a,b,want,got)=>record(false,label,a,b,want,got,'NÃO CONFERIDO');
+    function doc(type,a,b,label,optional=false,checkDV=false) {
+      const kind=at(type,type),raw=at(a,b),zeros=/^0+$/.test(raw);
+      set(type,type,optional?['0','1','2']:['1','2'],`Tipo de inscrição: ${label}`);
+      const id=kind==='1'?raw.slice(-11):raw.slice(-14);
+      const valid=(kind==='1'&&/^0{4}[0-9]{11}$/.test(raw)&&!zeros)||(kind==='2'&&/^0[A-Z0-9]{12}[0-9]{2}$/.test(raw)&&!zeros);
+      record(valid||(optional&&kind==='0'&&zeros),`Número de inscrição: ${label}`,a,b,'CPF ou CNPJ alinhado à direita, com zeros à esquerda'+(optional?'; zeros se não informado':''));
+      if(valid&&checkDV) record(docDV(id),`Dígitos verificadores: ${label}`,a,b,'Dígitos verificadores válidos');
+      return valid?id:'';
     }
     function compare(key,a,b,label,normalize=s=>s.trim()) {
-      if (!params[key]) return;
+      if(!params[key]) return;
       paramChecks++;
-      const expectedValue=params[key], raw=at(a,b);
-      const ok=normalize(raw)===expectedValue;
-      if (!ok) paramErrors++;
-      record(ok,`Parâmetro · ${label}`,a,b,expectedValue,raw.trim());
+      const got=at(a,b),ok=normalize(got)===params[key];
+      if(!ok) paramErrors++;
+      record(ok,`Parâmetro · ${label}`,a,b,params[key],got.trim());
     }
-    function compareAccount(start) {
-      compare('agency',start,start+4,'Agência');
-      compare('agencyDV',start+5,start+5,'DV da agência',s=>s.trim().toUpperCase());
-      compare('account',start+6,start+17,'Conta');
-      compare('accountDV',start+18,start+18,'DV da conta',s=>s.trim().toUpperCase());
-      compare('combinedDV',start+19,start+19,'DV conjunto da agência/conta',s=>s.trim().toUpperCase());
+    const checkAccount=(a)=>fields(ACCOUNT.map(([x,y,t,l])=>[a+x,a+y,t,l]));
+    function compareAccount(a) {
+      compare('agency',a,a+3,'Agência');compare('agencyDV',a+4,a+4,'DV da agência');
+      compare('account',a+5,a+13,'Conta corrente');compare('accountDV',a+14,a+14,'DV da conta');
     }
-    function compareCompany(docEnd,accountStart,nameStart) {
-      compare('company',nameStart,nameStart+29,'Razão social / nome',companyKey);
-      compare('doc',19,docEnd,'CNPJ ou CPF',s=>at(18,18)==='1'?s.slice(-11):s.trim());
-      compare('agreement',docEnd+1,accountStart-1,'Código do convênio');
-      compareAccount(accountStart);
+    function compareCompany(type,a,name) {
+      compare('company',name,name+29,'Razão social / nome',companyKey);
+      compare('doc',a,a+14,'CNPJ ou CPF',s=>s.slice(at(type,type)==='1'?-11:-14));
     }
     function closeTitle() {
-      const t = batch && batch.title;
-      if (!t) return;
-      const needQ = t.seg==='P' && t.mov==='01';
-      const needU = t.seg==='T';
-      if (needQ || needU) record(t.pair, `Segmento ${needQ?'Q':'U'} obrigatório`,14,14,
-        needQ?'P seguido de Q para entrada (movimento 01)':'T seguido de U no mesmo título',`Grupo iniciado pelo segmento ${t.seg}`, 'ERRO',t.row,`Segmento ${t.seg}`);
+      const t=batch?.title;
+      if(!t) return;
+      const must=(ok,label,want)=>record(ok,label,14,14,want,`Grupo iniciado pelo segmento ${t.seg}`,'ERRO',t.row,`Segmento ${t.seg}`);
+      if(t.seg==='T') must(t.pair,'Segmento U obrigatório','Um U após o T do mesmo título');
+      if(t.seg==='P') {
+        if(t.mov==='01') must(t.pair,'Segmento Q obrigatório','P seguido de Q para entrada (movimento 01)');
+        if(t.final && header?.day>='20270206') must(t.y.has('01'),'Segmento Y-01 obrigatório','Y-01 a partir de 06/02/2027 quando o Q informa beneficiário final');
+        if(t.y.has('55')) must(t.y.has('54'),'Segmento Y-54 obrigatório com Y-55','Y-54 para complementar o pedido de escrituração/vinculação');
+        if(t.mov==='65') must(t.y.has('54')&&t.y.has('55'),'Escrituração/vinculação de duplicata','Y-54 e Y-55 na instrução de escrituração/vinculação');
+        if(t.mov==='48'||t.mov==='49') must(t.y.has('53'),'Segmento Y-53 obrigatório','Y-53 para informar os limites do pagamento');
+      }
       batch.title=null;
     }
-    function checkDiscount(code,start,end) {
-      if (['1','2'].includes(at(code,code))) record(date(at(start,end)),'Data obrigatória para o desconto',start,end,expected.d);
+    function discount(code,a,b,endValue,t) {
+      const c=at(code,code),d=at(a,b);
+      set(code,code,['0','1','2','3','4'],'Código do desconto');
+      if(['1','2','3','4'].includes(c)) {
+        record(date(d),'Data obrigatória para o desconto',a,b,expected.d);
+        if(date(d)&&date(t?.due||'')&&['3','4'].includes(c)) eq(a,b,t.due,'Data do desconto por antecipação');
+        if(date(d)&&['1','2'].includes(c)&&date(t?.due||'')&&date(t?.emission||'')) {
+          record(dateKey(d)>dateKey(t.emission)&&dateKey(d)<=dateKey(t.due),'Data do desconto',a,b,'Após a emissão e até o vencimento');
+        }
+        if(date(d)&&['1','2'].includes(c)&&t) {
+          record(!t.discounts.has(d),'Datas de desconto distintas',a,b,'Uma data diferente por desconto'); t.discounts.add(d);
+        }
+        if(NUM.test(at(b+1,endValue))) record(BigInt(at(b+1,endValue))>0n,'Valor do desconto',b+1,endValue,'Maior que zero para desconto informado');
+      }
     }
-    if (!lines.length) record(false,'Arquivo vazio',null,null,'Header, lote de cobrança e trailer','Nenhum registro','ERRO',1);
-    for (let i=0; i<lines.length; i++) {
-      row=i+1; line=lines[i];
-      const type=at(8,8), seg=at(14,14), mov=at(16,17);
-      typ = type==='3'?`Segmento ${/^[A-Z]$/.test(seg)?seg:'?'}`: (TYPES[type] || 'Registro');
+    if(!lines.length) record(false,'Arquivo vazio',null,null,'Header, lote e trailer de cobrança','Nenhum registro','ERRO',1);
+    for(const [i,value] of lines.entries()) {
+      row=i+1;line=value;
+      const type=at(8,8),seg=at(14,14),mov=at(16,17),y=at(18,19);
+      typ=type==='3'?`Segmento ${seg==='Y'&&/^\d{2}$/.test(y)?`Y-${y}`:/^[A-Z]$/.test(seg)?seg:'?'}`:(TYPES[type]||'Registro');
       record(line.length===240,'Comprimento do registro',1,240,'240 posições',`${line.length} posições`);
-      if (line.length!==240) continue;
-      record(ALPHA.test(line),'Caracteres do registro',1,240,'Sem caracteres de controle ou símbolos fora de Latin-1/Windows-1252','Caractere não aceito');
-      eq(1,3,BANK,'Banco Guanabara (código do registro)');
-      if (done) { record(false,'Registro após trailer do arquivo',8,8,'Fim do arquivo'); continue; }
-      if (row===1) eq(8,8,'0','Primeiro registro');
+      if(line.length!==240) continue;
+      record(ASCII.test(line),'Caracteres do registro',1,240,'Somente caracteres ASCII imprimíveis, sem acentos','Caractere não aceito');
+      eq(1,3,BANK,'Código do banco no registro (Santander)');
+      if(done){record(false,'Registro após trailer do arquivo',8,8,'Fim do arquivo');continue;}
+      if(row===1) eq(8,8,'0','Primeiro registro');
       switch(type) {
         case '0': {
           record(row===1,'Posição do header',8,8,'Primeira linha',`Linha ${row}`);
-          eq(4,7,'0000','Lote do header');
-          fields(HF); doc(18,19,32,'empresa'); compareCompany(32,53,73);
-          const bankName=at(103,132).trim().toUpperCase().replace(/\./g,'').replace(/ +/g,' ');
-          record(['BANCO GUANABARA SA','BANCO GUANABARA S A','BANCO GUANABARA','GUANABARA'].includes(bankName),
-            'Nome do banco',103,132,'BANCO GUANABARA S.A. (abreviações usuais aceitas)');
+          eq(4,7,'0000','Lote do header'); fields(HF);
+          const id=doc(17,18,32,'empresa'); compareCompany(17,18,73);
+          record(at(103,132).trim()==='BANCO SANTANDER','Nome do banco',103,132,'BANCO SANTANDER');
           set(143,143,['1','2'],'Tipo do arquivo','1 = remessa / 2 = retorno');
-          if (row===1) mode=at(143,143)==='1'?'R':at(143,143)==='2'?'T':'';
-          record(/^([01][0-9]|2[0-3])[0-5][0-9][0-5][0-9]$/.test(at(152,157)),'Hora de geração',152,157,'Hora válida (HHMMSS)');
-          eq(164,166,'103','Versão do layout do arquivo');
+          eq(164,166,'040','Versão do layout do arquivo');
+          if(row===1){
+            mode=at(143,143)==='1'?'R':at(143,143)==='2'?'T':'';
+            header={id,day:date(at(144,151))?dateKey(at(144,151)):'',transmission:at(33,47)};
+          }
+          if(at(143,143)==='1'){fields(HFR);compare('transmission',33,47,'Código de transmissão');}
+          if(at(143,143)==='2'){fields(HFT);compareAccount(33);compare('beneficiary',53,61,'Código do beneficiário');}
           break;
         }
         case '1': {
-          if (batch) { record(false,'Lote anterior sem trailer',8,8,'Trailer do lote anterior',batch.id); closeTitle(); }
-          count++;
-          eq(4,7,z(count,4),'Número sequencial do lote');
-          batch={id:at(4,7), row, details:0, titles:0, title:null};
+          if(batch){record(false,'Lote anterior sem trailer',8,8,'Trailer do lote anterior',batch.id);closeTitle();}
+          lots++; eq(4,7,z(lots,4),'Sequência do lote');
+          batch={id:at(4,7),row,details:0,titles:0,title:null,globalS:false,transmission:at(54,68)};
           set(9,9,mode?[mode]:['R','T'],'Operação do lote','R = remessa / T = retorno, conforme header do arquivo');
-          eq(10,11,'01','Serviço: cobrança');
-          eq(14,16,'060','Versão do layout do lote de cobrança');
-          fields(HL); doc(18,19,33,'empresa'); compareCompany(33,54,74);
+          eq(10,11,'01','Serviço de cobrança'); fields(HL);doc(18,19,33,'empresa');compareCompany(18,19,74);
+          const op=mode||at(9,9);
+          if(op==='R'){
+            eq(14,16,'030','Versão do lote de remessa'); fields(HLR);compare('transmission',54,68,'Código de transmissão');
+            if(header?.transmission&&NUM.test(header.transmission)) eq(54,68,header.transmission,'Código de transmissão igual ao header do arquivo');
+          }
+          if(op==='T'){
+            eq(14,16,'040','Versão do lote de retorno');fields(HLT);compare('beneficiary',34,42,'Código do beneficiário');compareAccount(54);
+          }
           break;
         }
         case '3': {
-          if (!batch) { record(false,'Detalhe fora de lote',4,8,'Header de lote aberto'); break; }
-          const op=mode;
-          const n=++batch.details; details++;
-          eq(4,7,batch.id,'Lote do detalhe'); eq(9,13,z(n,5),'Sequência do detalhe'); eq(15,15,' ','Reserva FEBRABAN');
-          const allowed=op==='R'?['P','Q','R','S','X','Y']:op==='T'?['T','U','X','Y']:['P','Q','R','S','T','U','X','Y'];
-          if (!allowed.includes(seg)) { set(14,14,allowed,'Segmento para este tipo de arquivo'); break; }
-          if (seg!=='X') {
-            if (op==='R') record(REM_MOV.has(mov),'Código de movimento de remessa',16,17,'Código definido em C004');
-            else if (op==='T') record(RET_MOV.has(mov),'Código de movimento de retorno',16,17,'Código definido em C044');
-          }
-          if (seg==='P' || seg==='T') {
-            compareAccount(18); compare('wallet',58,58,'Carteira (código FEBRABAN)');
-            closeTitle(); batch.title={seg,mov,row,pair:false,additional:false,seenR:false,seenX03:false};
-            batch.titles++; titles++;
-          } else if (!batch.title) {
-            record(false,'Segmento sem título principal',14,14,op==='T'?'T antes dos complementos':'P antes dos complementos');
+          if(!batch){record(false,'Detalhe fora de lote',4,8,'Header de lote aberto');break;}
+          details++;eq(4,7,batch.id,'Lote do detalhe');eq(9,13,z(++batch.details,5),'Sequência do detalhe');eq(15,15,' ','Reserva do banco');
+          const allowed=mode==='R'?['P','Q','R','S','Y']:mode==='T'?['T','U','Y']:['P','Q','R','S','T','U','Y'];
+          if(!allowed.includes(seg)){set(14,14,allowed,'Segmento para este tipo de arquivo');break;}
+          if(mode==='R') set(16,17,REM_MOV,'Movimento de remessa','Código da Nota 14 do Santander');
+          if(mode==='T') set(16,17,RET_MOV,'Ocorrência de retorno','Código da Nota 40 do Santander');
+          const globalS=seg==='S'&&at(18,18)==='1'&&at(21,21)==='2';
+          if(seg==='P'||seg==='T'){
+            closeTitle(); batch.title={seg,mov,row,pair:false,extra:false,r:false,s2:false,sLines:new Set(),y:new Set(),discounts:new Set()};
+            batch.titles++;titles++;checkAccount(18);compareAccount(18);
+            compare(seg==='P'?'walletR':'walletT',seg==='P'?58:54,seg==='P'?58:54,'Carteira Santander');
+          } else if(globalS) {
+            record(!batch.title&&!batch.globalS,'Ordem do S comum ao movimento',14,14,'Um S entre o header do lote e o primeiro P');batch.globalS=true;
+          } else if(!batch.title){
+            record(false,'Segmento sem título principal',14,14,mode==='T'?'T antes dos complementos':'P antes dos complementos');
           } else {
-            const t=batch.title;
-            if (seg==='Q' || seg==='U') {
-              record(!t.pair && !t.additional && ((seg==='Q' && t.seg==='P') || (seg==='U' && t.seg==='T')),
-                'Ordem do segmento complementar',14,14,seg==='Q'?'Um Q logo após seu P':'Um U logo após seu T');
-              t.pair=true;
+            const t=batch.title;eq(16,17,t.mov,'Movimento do título principal');
+            if(seg==='Q'||seg==='U') {
+              record(!t.pair&&!t.extra&&(seg==='Q'?t.seg==='P':t.seg==='T'),'Ordem do segmento complementar',14,14,seg==='Q'?'Um Q logo após o P':'Um U logo após o T');t.pair=true;
             } else {
-              t.additional=true;
-              if (seg==='R') { record(!t.seenR,'Repetição de R',14,14,'No máximo um R por título'); t.seenR=true; }
-              if (seg==='X' && mov==='04') record(t.seenX03,'Ordem do X-04',16,17,'X-03 no mesmo título antes do X-04');
-              if (seg==='X' && mov==='03') t.seenX03=true;
+              t.extra=true;
+              if(seg==='R'){record(!t.r,'Repetição do R',14,14,'No máximo um R por título');t.r=true;}
+              if(seg==='Y'){record(!t.y.has(y),'Repetição do subtipo Y',18,19,'Um segmento deste subtipo por título');t.y.add(y);}
             }
-            if (seg==='Q' || seg==='R' || seg==='S' || seg==='U') eq(16,17,t.mov,'Movimento do título principal');
           }
-          if (seg==='P') {
-            fields(P); checkDiscount(142,143,150);
-            if (mov==='01') {
-              fields([[63,77,'t','Número do documento na entrada'],[78,85,'d','Vencimento na entrada'],[110,117,'d','Emissão na entrada']]);
-              set(58,58,['1','2','3','4','5','6'],'Carteira'); set(59,59,['1','2','3'],'Forma de cadastramento');
-              set(61,61,['1','2','3','7','8'],'Emissão de boleto na entrada'); set(109,109,['A','N'],'Aceite');
+          const t=batch.title;
+          if(seg==='P') {
+            fields(P);eq(225,225,'0','Reserva numérica fixa');eq(228,229,'00','Moeda: real');
+            if(t){t.due=at(78,85);t.emission=at(110,117);t.species=at(107,108);t.wallet=at(58,58);t.registration=at(59,59);}
+            discount(142,143,150,165,t);
+            set(58,58,mov==='01'?WALLET_R:WALLET_R.concat(' ','0'),'Tipo de cobrança (Nota 5)');
+            if(at(58,58)==='7') coverage('Carteira 7 descontinuada',58,58,'Conferir o tratamento com o banco','Carteira histórica de FIDC');
+            if(mov==='01') {
+              set(59,59,['1','2','3'],'Forma de cadastramento');set(60,60,['1','2'],'Tipo de documento');eq(109,109,'N','Aceite');
+              fields([[63,77,'t','Seu número na entrada'],[78,85,'d','Vencimento na entrada'],[110,117,'d','Emissão na entrada']]);
+              set(107,108,'02 04 12 13 17 20 31 32 33 97 98'.split(' '),'Espécie do boleto Santander');
+              set(118,118,['1','2','3','4','5','6'],'Código de juros');set(221,221,['0','1','2','3','9'],'Código de protesto');set(224,224,['1','2','3'],'Código de baixa');
+              const start=at(110,117),end=at(78,85);
+              if(date(start)&&date(end)) record(dateKey(end)>dateKey(start),'Vencimento após a emissão',78,85,'Data posterior à emissão');
+              const juros=at(118,118);
+              if(date(end)&&['1','2','4'].includes(juros)) eq(119,126,end,'Data dos juros igual ao vencimento');
+              if(date(end)&&['5','6'].includes(juros)) record(date(at(119,126))&&dateKey(at(119,126))>dateKey(end),'Data após o vencimento para tolerância de juros',119,126,'Data válida posterior ao vencimento');
+              if(juros==='4') eq(127,141,'0'.repeat(15),'Valor dos juros não informado para comissão do banco');
+              const nn=at(45,57);
+              if(NUM.test(nn)&&nn!=='0'.repeat(13)&&at(166,180)==='0'.repeat(15)){
+                const acc=Array.from(nn.slice(0,12),(c,j)=>+c*(2+(11-j)%8)).reduce((a,b)=>a+b,0);
+                record((11-acc%11)%10===+nn[12],'DV do Nosso Número',45,57,'DV módulo 11 conforme Nota 15');
+              }
             }
-            if (['1','2','4','5'].includes(at(221,221)) && at(224,224)==='1' && NUM.test(at(225,227)) && NUM.test(at(222,223))) {
-              record(+at(225,227)>=+at(222,223),'Prazo de baixa em relação ao protesto',225,227,'Prazo igual ou maior que o de protesto');
+          } else if(seg==='Q') {
+            fields(Q); const payer=doc(18,19,33,'pagador',false,mov==='01'); const final=doc(154,155,169,'beneficiário final',true,mov==='01');
+            set(152,153,UF,'UF do pagador','Sigla de uma UF brasileira');
+            if(final){ fields([[170,209,'t','Nome do beneficiário final']]); if(t)t.final={type:at(154,154),doc:final,name:at(170,209).trim()}; }
+            else if(at(154,154)==='0') fields([[170,209,'b','Nome do beneficiário final não informado']]);
+            const same=(a,b)=>a&&b&&(a.length===14&&b.length===14?a.slice(0,8)===b.slice(0,8):a===b);
+            if(mov==='01'&&t?.species&&t.species!=='33'&&payer){
+              record(!same(payer,header?.id),'Pagador distinto do beneficiário original',19,33,'CPF ou raiz do CNPJ diferente do beneficiário original');
+              if(final) record(!same(payer,final),'Pagador distinto do beneficiário final',19,33,'CPF ou raiz do CNPJ diferente do beneficiário final');
             }
-          } else if (seg==='Q') {
-            fields(Q); doc(18,19,33,'pagador'); doc(154,155,169,'beneficiário final',true);
-            if (mov==='01') fields([[74,113,'t','Endereço do pagador'],[137,151,'t','Cidade do pagador']]);
-            record((mov!=='01' && at(152,153)==='  ')||UF.has(at(152,153)),'UF do pagador',152,153,'Sigla de uma UF brasileira');
-            if (at(154,154)!=='0') fields([[170,209,'t','Nome do beneficiário final']]);
-          } else if (seg==='R') { fields(R); checkDiscount(18,19,26); checkDiscount(42,43,50); }
-          else if (seg==='S') {
-            const p=at(18,18); set(18,18,['1','2','3'],'Tipo de impressão');
-            if (p==='1'||p==='2') {
-              fields([[19,20,'n','Número da linha'],[21,160,'t','Mensagem de impressão'],[161,162,'n','Tipo de fonte'],[163,240,'b','Reserva FEBRABAN']]);
-              record(+at(19,20)>0&&+at(19,20)<=(p==='1'?36:24),'Limite da linha de impressão',19,20,p==='1'?'01 a 36':'01 a 24');
+            if(mov==='01'&&t?.species==='33'&&payer&&final) record(payer===final,'Beneficiário final no boleto de depósito/aporte',155,169,'Mesmo documento do pagador');
+          } else if(seg==='R') {
+            fields(R);discount(18,19,26,41,t);discount(42,43,50,65,t);set(66,66,['0','1','2'],'Código da multa');
+          } else if(seg==='S') {
+            const print=at(18,18);set(18,18,['1','2'],'Identificação da impressão');
+            if(print==='1'){
+              fields([[19,20,'n','Número da linha'],[22,121,'a','Mensagem a ser impressa'],[122,240,'b','Reserva do banco']]);
+              set(21,21,['2','4'],'Mensagem no recibo do pagador');
+              record(+at(19,20)>=1&&+at(19,20)<=22,'Limite da linha de impressão',19,20,'01 a 22 (Nota 35)');
+              if(!globalS&&t){record(!t.sLines.has(at(19,20)),'Número de linha de impressão repetido',19,20,'Uma mensagem por linha no título');t.sLines.add(at(19,20));}
             }
-            if (p==='3') fields([[19,58,'a','Mensagem 5'],[59,98,'a','Mensagem 6'],[99,138,'a','Mensagem 7'],
-              [139,178,'a','Mensagem 8'],[179,218,'a','Mensagem 9'],[219,240,'b','Reserva FEBRABAN']]);
-          } else if (seg==='T') { fields(T); doc(133,134,148,'pagador'); }
-          else if (seg==='U') fields(U);
-          else if (seg==='X') {
-            set(16,17,op==='R'?['03']:['03','04'],'Subtipo X (Split Payment)');
-            if (mov==='03') fields(X03);
-            if (mov==='04' && op!=='R') fields(X04);
-          } else if (seg==='Y') {
-            const y=at(18,19);
-            const known=op==='R'?Y_REM.has(y):op==='T'?Y_RET.has(y):Y_REM.has(y)||Y_RET.has(y);
-            record(known,'Subtipo opcional Y',18,19,'Subtipo da seção 3.2.2 compatível com remessa/retorno',y);
-            if (known) record(false,`Segmento Y-${y} com cobertura parcial`,20,240,'Conteúdo específico precisa de conferência manual','Estrutura comum conferida; campos do subtipo não avaliados','NÃO CONFERIDO');
+            if(print==='2'){
+              fields([[19,58,'a','Mensagem 5'],[59,98,'a','Mensagem 6'],[99,138,'a','Mensagem 7'],[139,178,'b','Mensagem 8 reservada'],[179,218,'b','Mensagem 9 reservada'],[219,240,'b','Reserva do banco']]);
+              if(t){record(!t.s2,'Repetição de S tipo 2',18,18,'Um S tipo 2 por título');t.s2=true;}
+            }
+          } else if(seg==='T') {
+            fields(T);doc(128,129,143,'pagador',true);set(54,54,WALLET_T.concat(mov==='03'?[' ','0']:[]),'Carteira Santander (Nota 5)');eq(126,127,'00','Moeda: real');
+          } else if(seg==='U') fields(U);
+          else if(seg==='Y'){
+            const known=mode==='R'?['01','03','53','54','55']:mode==='T'?['03','04','56']:['01','03','04','53','54','55','56'];
+            set(18,19,known,'Subtipo do segmento Y');
+            if(!known.includes(y))break;
+            if(mode==='R'&&['01','54','55'].includes(y)&&header?.day) record(header.day>='20270206','Vigência do segmento',18,19,'Data de geração a partir de 06/02/2027',`${at(18,19)} · data do arquivo ${header.day.slice(6)}/${header.day.slice(4,6)}/${header.day.slice(0,4)}`);
+            if(y==='01'){
+              fields(Y01);const id=doc(20,21,35,'beneficiário final',false,true);set(154,155,UF,'UF do beneficiário final','Sigla de uma UF brasileira');
+              record(at(131,138)!=='00000000','CEP do beneficiário final',131,138,'CEP diferente de zero');
+              if(t){
+                record(!!t.final,'Beneficiário final no segmento Q',20,35,'O mesmo beneficiário final deve ser informado no Q');
+                if(t.final){record(id===t.final.doc,'Documento do beneficiário final igual ao Q',21,35,t.final.doc); record(at(36,75).trim()===t.final.name,'Nome do beneficiário final igual ao Q',36,75,t.final.name);}
+              }
+            } else if(y==='03') {
+              fields(Y03);
+              if(mode==='R'){
+                set(81,81,['1','2','3','4','5'],'Tipo de chave Pix');fields([[82,158,'c','Chave Pix']]);
+                record(!!at(82,158).trim(),'Chave Pix',82,158,'Chave informada');
+                const tx=at(159,193).trim();
+                if(tx)record(/^[A-Za-z0-9]{26,35}$/.test(tx),'TXID informado',159,193,'26 a 35 caracteres alfanuméricos');
+                if(t)record(t.mov==='01'&&t.wallet==='5'&&t.registration==='1','Registro de Boleto SX com Pix',18,19,'Movimento 01, carteira 5, cadastramento 1 (segmento P)');
+              } else set(81,81,[' ','1','2','3','4','5'],'Tipo de chave Pix ou espaço');
+            } else if(y==='04') {
+              eq(16,17,'06','Ocorrência de liquidação do cheque');fields([[20,53,'a','Cheque 1'],[54,87,'a','Cheque 2'],[88,121,'a','Cheque 3'],[122,155,'a','Cheque 4'],[156,189,'a','Cheque 5'],[190,223,'a','Cheque 6'],[224,240,'b','Reserva do banco']]);
+            } else if(y==='53') {
+              set(20,21,['01','02','03'],'Tipo de pagamento');fields([[22,23,'n','Quantidade de pagamentos'],[24,24,'n','Tipo de valor máximo'],[25,39,'n','Valor máximo'],[40,40,'n','Tipo de valor mínimo'],[41,55,'n','Valor mínimo'],[56,240,'b','Reserva do banco']]);
+              if(['01','03'].includes(at(20,21)))eq(22,23,'00','Quantidade de pagamentos');
+              if(at(20,21)==='02'){
+                record(+at(22,23)>0,'Quantidade de pagamentos',22,23,'01 a 99');set(24,24,['1','2'],'Tipo de valor máximo');set(40,40,['1','2'],'Tipo de valor mínimo');
+                if(at(24,24)===at(40,40)&&NUM.test(at(25,39))&&NUM.test(at(41,55)))record(BigInt(at(41,55))<=BigInt(at(25,39)),'Limites para pagamento',41,55,'Valor mínimo menor ou igual ao máximo');
+              }
+            } else if(y==='54'||y==='55'||y==='56'){
+              fields({54:Y54,55:Y55,56:Y56}[y]);
+              if(y!=='55')set(20,21,['01','02'],'Tipo de ativo');
+              if(y==='54')set(22,23,['01','02'],'Tipo de vinculação');
+              if(y==='55'&&NUM.test(at(171,181)))record(docDV(at(171,181)),'CPF do responsável',171,181,'CPF com dígitos verificadores válidos');
+              coverage('Regras de negócio de duplicata',20,240,'Conferência com o banco/escrituradora','Posições e formatos conferidos; elegibilidade e vínculos externos não testados');
+            }
           }
           break;
         }
         case '5': {
-          if (!batch) { record(false,'Trailer de lote sem header',4,8,'Header de lote aberto'); break; }
-          closeTitle();
-          eq(4,7,batch.id,'Lote do trailer');
+          if(!batch){record(false,'Trailer de lote sem header',4,8,'Header de lote aberto');break;}
+          closeTitle();eq(4,7,batch.id,'Lote do trailer');
           record(batch.titles>0,'Títulos no lote',8,8,'Ao menos um título (P ou T)',String(batch.titles));
-          fields(TL); eq(18,23,z(row-batch.row+1,6),'Total de registros no lote (com header e trailer)');
-          batch=null;
-          break;
+          fields([[9,17,'b','Reserva do banco']]);
+          if(mode==='R')fields([[24,240,'b','Reserva do banco']]);else if(mode==='T')fields(TL_T);
+          eq(18,23,z(row-batch.row+1,6),'Total de registros do lote (com header e trailer)');batch=null;break;
         }
         case '9': {
-          if (batch) { record(false,'Lote sem trailer antes do fim do arquivo',8,8,'Trailer do lote',batch.id); closeTitle(); batch=null; }
-          eq(4,7,'9999','Lote do trailer de arquivo');
-          fields([[9,17,'b','Reserva FEBRABAN'],[36,240,'b','Reserva FEBRABAN']]);
-          record(count>0,'Lotes de cobrança',18,23,'Ao menos um lote',String(count));
-          eq(18,23,z(count,6),'Total de lotes'); eq(24,29,z(lines.length,6),'Total de registros no arquivo');
-          eq(30,35,'000000','Lotes de conciliação (não usado em cobrança)');
-          done=true;
-          break;
+          if(batch){record(false,'Lote sem trailer antes do fim do arquivo',8,8,'Trailer do lote',batch.id);closeTitle();batch=null;}
+          eq(4,7,'9999','Lote do trailer de arquivo');fields([[9,17,'b','Reserva do banco'],[30,240,'b','Reserva do banco']]);
+          record(lots>0,'Lotes de cobrança',18,23,'Ao menos um lote',String(lots));eq(18,23,z(lots,6),'Total de lotes');eq(24,29,z(lines.length,6),'Total de registros no arquivo');done=true;break;
         }
-        default: set(8,8,['0','1','3','5','9'],'Tipo de registro');
+        default:set(8,8,['0','1','3','5','9'],'Tipo de registro');
       }
     }
-    if (batch) { record(false,'Lote aberto no fim do arquivo',null,null,'Trailer de lote',batch.id); closeTitle(); }
-    if (!done && lines.length) record(false,'Trailer do arquivo ausente',null,null,'Último registro com tipo 9','Não encontrado');
-    return {lines:lines.length,lots:count,titles,details,matches,errors,partial,issues,mode,paramChecks,paramErrors};
+    if(batch){record(false,'Lote aberto no fim do arquivo',null,null,'Trailer de lote',batch.id);closeTitle();}
+    if(!done&&lines.length)record(false,'Trailer do arquivo ausente',null,null,'Último registro com tipo 9','Não encontrado');
+    return {lines:lines.length,lots,titles,details,matches,errors,partial,issues,mode,paramChecks,paramErrors};
   }
   async function open(file,params) {
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    if ((bytes[0]===0xff&&bytes[1]===0xfe)||(bytes[0]===0xfe&&bytes[1]===0xff)) {
-      throw new Error('Arquivo UTF-16 não aceito. Exporte o arquivo conforme a codificação do convênio.');
-    }
-    let decoded;
-    try { decoded=new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
-    catch (_) { decoded=new TextDecoder('windows-1252').decode(bytes); }
-    return validate(decoded,params);
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    if((bytes[0]===0xff&&bytes[1]===0xfe)||(bytes[0]===0xfe&&bytes[1]===0xff)) throw new Error('Arquivo UTF-16 não aceito. Exporte o arquivo no padrão Santander.');
+    // Decode 1:1 so even an invalid multibyte sequence does not shift positional checks unnoticed.
+    return validate(new TextDecoder('windows-1252').decode(bytes),params);
   }
   return {validate,open,companyKey,documentKey};
 })();
@@ -4316,9 +4358,7 @@ const CN240 = (() => {
     const data=Object.fromEntries(new FormData(paramForm));
     data.company=CN240.companyKey(data.company);
     data.doc=CN240.documentKey(data.doc);
-    data.agreement=data.agreement.trim();
-    for (const [key,width] of [['agency',5],['account',12]]) if(data[key]) data[key]=data[key].padStart(width,'0');
-    for (const key of ['agencyDV','accountDV','combinedDV']) data[key]=data[key].toUpperCase();
+    for (const [key,width] of [['agency',4],['account',9],['beneficiary',9]]) if(data[key]) data[key]=data[key].padStart(width,'0');
     return data;
   }
   function invalidateParams() {
@@ -4410,11 +4450,11 @@ const CN240 = (() => {
     $('cn240Status').textContent=status;
     $('cn240Outcome').dataset.state=r.errors?'error':r.partial?'partial':'ok';
     $('cn240Explanation').textContent=r.errors?'Confira as ocorrências abaixo antes de usar o arquivo.':
-      r.partial?'O arquivo tem segmentos opcionais cujos campos precisam de conferência manual.':
-      'A conferência não confirma aceitação pelo Banco Guanabara.';
+      r.partial?'Há regras que precisam de conferência manual. Veja os avisos abaixo.':
+      'A conferência local não confirma aceitação do arquivo pelo banco.';
     $('cn240ParamResult').textContent=paramSummary;
     $('cn240PrintMeta').textContent=`Operador: ${operadorNome} · Relatório gerado em: ${new Date().toLocaleString('pt-BR')} · Uso interno e confidencial`;
-    $('cn240Meta').textContent=`${r.name} · ${type} · FEBRABAN v11.0 · Banco Guanabara (612)`;
+    $('cn240Meta').textContent=`${r.name} · ${type} · Santander H7815 v8.6 · Banco 033`;
     for (const [id,key] of [['Records','lines'],['Batches','lots'],['Titles','titles'],['Errors','errors']])
       $('cn240Count'+id).textContent=r[key].toLocaleString('pt-BR');
     const total=r.errors+r.partial;
@@ -4446,7 +4486,7 @@ const CN240 = (() => {
   $('cn240Next').addEventListener('click',()=>{ if(last && (page+1)*pageSize<last.issues.length){page++;showRows();} });
   $('cn240Export').addEventListener('click',()=>{
     if(!last) return;
-    const lines=[['USO INTERNO / DADOS CONFIDENCIAIS'],['Validação estrutural CNAB 240 · FEBRABAN v11.0 · Banco Guanabara (612)'],
+    const lines=[['USO INTERNO / DADOS CONFIDENCIAIS'],['Validação estrutural CNAB 240 · Santander H7815 v8.6 · Banco 033'],
       ['Operador',operadorNome],['Gerado em',new Date().toLocaleString('pt-BR')],['Arquivo',last.name],
       ['Registros',last.lines,'Lotes',last.lots,'Títulos',last.titles,'Erros',last.errors,'Sem cobertura',last.partial],
       ['Resultado',$('cn240Status').textContent],['Comparações com parâmetros',last.paramChecks,'Divergências',last.paramErrors],['Esta conferência não substitui a homologação do banco.'],
