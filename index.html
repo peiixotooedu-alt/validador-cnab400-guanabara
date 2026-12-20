@@ -763,52 +763,45 @@ body:not(.cn240-mode) .only240 { display:none !important; }
 .cn240-actions input::file-selector-button { cursor:pointer; background:white; color:var(--accent); border:1px solid var(--border2); border-radius:7px; padding:8px; margin-right:7px; }
 .cn240 button:disabled { opacity:.6; cursor:not-allowed; }
 #cn240FileLabel,#cn240Meta { overflow-wrap:anywhere; color:var(--muted); font-size:13px; margin:9px 0 0; }
-#cn240PrintHeader,#cn240PrintMeta { display:none; }
 #cn240Message { margin:10px 0 0; }
 .cn240-bad { color:var(--danger); }
-.cn240-outcome { scroll-margin-top:10px; padding:13px 18px; border-left:4px solid var(--success); }
-.cn240-outcome[data-state=partial] { border-left-color:var(--warn); }
-.cn240-outcome[data-state=error] { border-left-color:var(--danger); }
-.cn240-outcome h3 { margin:0 0 4px; color:var(--accent); }
-.cn240-outcome p { margin:3px 0; }
-.cn240 .cn240-issue-count { font-size:13px; color:var(--muted); margin:0 0 10px; }
-.cn240 .table-wrap table { min-width:740px; }
-.cn240 .table-wrap td { overflow-wrap:anywhere; max-width:230px; }
-.cn240 .table-wrap td:nth-child(6) { white-space:pre-wrap; }
-.cn240-warning-text { color:#754700; font-weight:600; }
-.cn240 .results-title { margin:0; }
-.cn240 table th { cursor:default; }
-.cn240 #cn240PageNumber { cursor:default; }
+.cn240 .cn240-outcome { border-left:4px solid var(--success); }
+.cn240 .cn240-outcome[data-state=partial] { border-left-color:var(--warn); }
+.cn240 .cn240-outcome[data-state=error] { border-left-color:var(--danger); }
+.cn240-outcome p { margin:3px 0; font-size:13px; line-height:1.55; }
+.cn240-report .pill { font-family:inherit; }
+.cn240-report th button { padding:0; background:none; border:0; color:inherit; font:inherit; text-transform:inherit; letter-spacing:inherit; cursor:pointer; }
+.cn240-report th button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+.cn240-report .cn240-position { color:var(--muted); font-size:11px; }
+.cn240-report .cn240-value { word-break:break-word; min-width:120px; white-space:normal; }
+.cn240-report .cn240-warning-text { color:#754700; font-size:11px; font-family:var(--mono); font-weight:700; }
+.cn240-report #cn240PageNumbers { display:flex; gap:4px; }
+.cn240-report .page-btn:disabled { opacity:.3; }
+.cn240-error-draft summary { list-style:none; }
+.cn240-error-draft summary::-webkit-details-marker { display:none; }
+.cn240-error-draft summary::after { content:'▶'; }
+.cn240-error-draft details[open] summary::after { content:'▼'; }
+.cn240-error-draft p { font-size:12px; color:var(--muted); }
+#cn240DraftFeedback { min-height:18px; margin:8px 0; }
+#cn240DraftText { width:100%; min-height:260px; padding:16px; border:1px solid var(--border2); border-radius:8px; color:var(--text); background:#fff; font:12px/1.9 var(--mono); resize:vertical; }
 @media screen and (max-width:640px) {
   .cnab-format-bar { justify-content:center; width:calc(100% - 24px); }
   .cn240-actions { align-items:center; }
-  .cn240 .cn240-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .cn240 .table-wrap table { min-width:0; }
-  .cn240 .table-wrap thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
-  .cn240 .table-wrap table,.cn240 .table-wrap tbody,.cn240 .table-wrap tr { display:block; width:100%; }
-  .cn240 .table-wrap tr { padding:7px 0; }
-  .cn240 .table-wrap td { display:grid; grid-template-columns:86px minmax(0,1fr); gap:7px; padding:3px 11px; max-width:none; }
-  .cn240 .table-wrap td::before { content:attr(data-label); font:600 11px var(--sans); color:var(--muted); }
-  .cn240 .table-wrap td:nth-child(4) { font-weight:700; }
+  .cn240-report #cn240PageNumbers { flex-wrap:wrap; justify-content:center; }
 }
 @media print {
   @page cn240Report { size:A4 portrait; margin:10mm 10mm 15mm;
-    @bottom-center { content:"Banco Guanabara S.A. · Validação estrutural CNAB 240 · Uso interno · Página " counter(page) " de " counter(pages); font:7pt Arial,sans-serif; color:#777; }
+    @bottom-center { content:"Banco Guanabara S.A. · Relatório de Validação CNAB 240 · Uso interno e confidencial (LGPD) · Página " counter(page) " de " counter(pages); font:7pt Arial,sans-serif; color:#777; }
   }
-  .cnab-format-bar,.cn240 .cn240-config,#cn240Instruction { display:none !important; }
+  .cnab-format-bar,.cn240 .cn240-config,#cn240Instruction,.cn240-error-draft { display:none !important; }
   .cn240.container { padding-top:0; }
   .cn240-mode .cn240 { page:cn240Report; }
   .cn240 > .card { display:none !important; }
-  .cn240 .cn240-outcome { display:block !important; padding:4pt 0 !important; }
-  #cn240PrintHeader,#cn240PrintMeta { display:block; margin-bottom:4pt; }
+  .cn240 .cn240-outcome { display:block !important; padding-top:8pt !important; }
+  #cn240PrintMeta { display:flex !important; gap:3pt 14pt; margin-bottom:8pt; }
   .cn240 .table-wrap,.cn240 .table-wrap table { min-width:0; overflow:visible; }
   .cn240 .cn240-report { display:block !important; }
-  .cn240 .table-wrap table { display:table; }
-  .cn240 .table-wrap thead { display:table-header-group !important; position:static; clip-path:none; width:auto; height:auto; overflow:visible; }
-  .cn240 .table-wrap tbody { display:table-row-group; }
-  .cn240 .table-wrap tr { display:table-row; }
-  .cn240 .table-wrap td { display:table-cell; max-width:none; }
-  .cn240 .table-wrap td::before { content:none; }
+  .cn240-report .cn240-value { min-width:0; }
   .cn240 .table-wrap .tag { white-space:normal !important; }
 }
 </style>
@@ -1021,45 +1014,50 @@ body:not(.cn240-mode) .only240 { display:none !important; }
     <p id="cn240FileLabel" hidden></p>
     <p id="cn240Message" role="status" aria-live="polite" hidden></p>
   </div>
-  <section id="cn240Result" aria-labelledby="cn240Status" hidden>
-    <h2 id="cn240PrintHeader">Banco Guanabara (612) · Relatório CNAB 240 · referência de layout: Santander H7815 v8.6 (banco correspondente)</h2>
-    <div class="card cn240-outcome" id="cn240Outcome">
-      <h3 id="cn240Status" tabindex="-1"></h3>
-      <p id="cn240Explanation"></p>
-      <p id="cn240Y01Report" hidden></p>
-      <p id="cn240ParamResult"></p>
-      <p id="cn240Meta"></p>
-      <p id="cn240PrintMeta"></p>
+  <section id="cn240Result" aria-labelledby="cn240ReportTitle" hidden>
+    <div class="print-cabecalho">
+      <img id="cn240PrintLogo" alt="Logo Banco Guanabara">
+      <div class="print-cabecalho-texto">
+        <h1>Banco Guanabara S.A.</h1>
+        <h2>Relatório de Validação de Arquivo de Cobrança · CNAB 240</h2>
+      </div>
     </div>
-    <div class="summary-grid cn240-summary">
-      <div class="sum-card s-lines"><div class="sum-value" id="cn240CountRecords"></div><div class="sum-label">Registros</div></div>
-      <div class="sum-card s-total"><div class="sum-value" id="cn240CountBatches"></div><div class="sum-label">Lotes</div></div>
-      <div class="sum-card s-total"><div class="sum-value" id="cn240CountTitles"></div><div class="sum-label">Títulos</div></div>
+    <div class="print-meta" id="cn240PrintMeta"></div>
+    <div class="summary-grid" id="cn240Summary">
+      <div class="sum-card s-lines"><div class="sum-value" id="cn240CountRecords"></div><div class="sum-label">Linhas no arquivo</div></div>
+      <div class="sum-card s-total"><div class="sum-value" id="cn240CountFields"></div><div class="sum-label">Campos validados</div></div>
+      <div class="sum-card s-ok"><div class="sum-value" id="cn240CountOK"></div><div class="sum-label">Campos corretos</div></div>
       <div class="sum-card s-error"><div class="sum-value" id="cn240CountErrors"></div><div class="sum-label">Erros encontrados</div></div>
+      <div class="sum-card s-lines"><div class="sum-value sum-tipo" id="cn240Kind"></div><div class="sum-label">Tipo de arquivo</div></div>
     </div>
     <div class="card cn240-report">
       <div class="card-body">
         <div class="results-toolbar">
-          <h3 class="results-title">📋 Relatório de Validação</h3>
+          <div class="results-title" id="cn240ReportTitle" role="heading" aria-level="3" tabindex="-1">📋 Relatório de Validação</div>
           <div id="cn240Filters" class="filter-pills" role="group" aria-label="Filtrar por status">
             <button type="button" class="pill active-all" data-filter="all" aria-pressed="true">Todos</button>
             <button type="button" class="pill" data-filter="ok" aria-pressed="false">✓ OK</button>
             <button type="button" class="pill" data-filter="error" aria-pressed="false">✗ Erros</button>
           </div>
-          <input type="search" class="search-box" id="cn240Search" placeholder="🔍 Buscar campo..." aria-label="Buscar campo ou registro">
+          <input type="text" class="search-box" id="cn240Search" placeholder="🔍 Buscar campo..." aria-label="Buscar por campo, tipo, linha ou valor">
         </div>
-        <p id="cn240IssueCount" class="cn240-issue-count"></p>
-        <div class="table-wrap" id="cn240Table" tabindex="0" role="region" aria-label="Checagens da validação" hidden>
+        <div class="table-wrap" id="cn240Table" tabindex="0" role="region" aria-label="Checagens da validação">
           <table>
-            <thead><tr><th scope="col">Registro</th><th scope="col">Linha</th><th scope="col">Posição</th><th scope="col">Campo</th><th scope="col">Valor esperado</th><th scope="col">Valor encontrado</th><th scope="col">Status</th></tr></thead>
+            <thead><tr>
+              <th scope="col"><button type="button" data-sort="tipoRegistro">Tipo <span class="sort-ico" aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button type="button" data-sort="linhaArquivo">Linha <span class="sort-ico" aria-hidden="true">↕</span></button></th>
+              <th scope="col">Posição</th>
+              <th scope="col"><button type="button" data-sort="campo">Campo <span class="sort-ico" aria-hidden="true">↕</span></button></th>
+              <th scope="col">Valor Esperado</th><th scope="col">Valor Encontrado</th>
+              <th scope="col"><button type="button" data-sort="status">Status <span class="sort-ico" aria-hidden="true">↕</span></button></th>
+            </tr></thead>
             <tbody id="cn240Rows"></tbody>
           </table>
-          <p id="cn240Empty" class="empty-state" hidden>Nenhum resultado encontrado.</p>
           <div class="pagination" id="cn240Pages">
             <span id="cn240PageLabel" role="status"></span>
             <div class="page-btns">
               <button type="button" id="cn240Prev" class="page-btn" aria-label="Página anterior">‹</button>
-              <span id="cn240PageNumber" class="page-btn active" aria-current="page"></span>
+              <span id="cn240PageNumbers"></span>
               <button type="button" id="cn240Next" class="page-btn" aria-label="Próxima página">›</button>
             </div>
           </div>
@@ -1067,7 +1065,29 @@ body:not(.cn240-mode) .only240 { display:none !important; }
         <div class="export-bar">
           <button type="button" id="cn240Print" class="btn btn-print btn-sm">🖨️ Imprimir A4</button>
           <button type="button" id="cn240Export" class="btn btn-outline btn-sm">⬇ Exportar CSV</button>
+          <button type="button" id="cn240ExportErrors" class="btn btn-outline btn-sm">⬇ Exportar Erros</button>
+          <button type="button" id="cn240ClearReport" class="btn btn-danger btn-sm">✕ Limpar</button>
         </div>
+      </div>
+    </div>
+    <div class="card cn240-error-draft" id="cn240Draft" hidden>
+      <details open>
+        <summary class="card-header"><h3>✉️ Rascunho de E-mail · Retorno ao Cliente</h3></summary>
+        <div class="card-body">
+          <p>Rascunho gerado com os erros do arquivo. Revise antes de enviar.</p>
+          <div class="export-bar"><button type="button" id="cn240BuildDraft" class="btn btn-primary btn-sm">🔄 Gerar / Atualizar E-mail</button><button type="button" id="cn240CopyDraft" class="btn btn-outline btn-sm">📋 Copiar E-mail</button></div>
+          <p id="cn240DraftFeedback" role="status"></p>
+          <textarea id="cn240DraftText" aria-label="Rascunho de e-mail"></textarea>
+        </div>
+      </details>
+    </div>
+    <div class="card cn240-outcome" id="cn240Outcome">
+      <div class="card-header cn240-info-header"><h3 id="cn240Status"></h3></div>
+      <div class="card-body">
+        <p id="cn240Explanation"></p>
+        <p id="cn240Meta"></p>
+        <p id="cn240ParamResult"></p>
+        <p id="cn240Y01Report" hidden></p>
       </div>
     </div>
   </section>
@@ -2947,6 +2967,7 @@ var _printAba = 'R'; // 'R' = Entrada, 'I' = Instrução
 
 function abrirModalImpressao(aba) {
   _printAba = aba;
+  if (aba === '240') return window.cn240ReportPrint.open();
   var dados = aba === 'R' ? R_allValidations : I_allValidations;
   var noData = document.getElementById('printNoData');
   var btnConfirm = document.getElementById('btnConfirmarImpressao');
@@ -2978,6 +2999,7 @@ function abrirModalImpressao(aba) {
 
 function executarImpressao() {
   var aba = _printAba;
+  if (aba === '240') return window.cn240ReportPrint.run();
   var dados = aba === 'R' ? R_allValidations : I_allValidations;
   if (!dados || dados.length === 0) { showToast('Nenhum dado para imprimir', 'error'); return; }
 
@@ -4437,10 +4459,14 @@ const CN240 = (() => {
   paramForm.addEventListener('invalid',()=>{paramForm.closest('details').open=true;},true);
   const reportCols=['tipoRegistro','linhaArquivo','posicao','campo','valorEsperado','valorEncontrado','status'];
   const reportLabels=['Registro','Linha','Posição','Campo','Valor esperado','Valor encontrado','Status'];
-  const pageSize=25;
+  const pageSize=50;
   const filters=[...$('cn240Filters').querySelectorAll('button')], searchInput=$('cn240Search');
   const searchKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  let file=null, last=null, page=0, generation=0, filter='all', filtered=[];
+  const sortButtons=[...$('cn240Table').querySelectorAll('[data-sort]')];
+  const collator=new Intl.Collator('pt-BR');
+  const sortStatus={'ERRO':0,'NÃO CONFERIDO':1,'OK':2};
+  let file=null, last=null, page=0, generation=0, filter='all', filtered=[], sortKey='', ascending=true, printScope='all';
+  $('cn240PrintLogo').src=document.querySelector('#tab-entrada .print-cabecalho img').src;
   const cn240Tabs=[...document.querySelectorAll('[data-cn240-tab]')];
   const cn240TabLabels={entrada:'Entrada',instrucao:'Instrução',log:'Log de Auditoria'};
   function show240Tab(next) {
@@ -4514,48 +4540,83 @@ const CN240 = (() => {
   function applyFilters() {
     if(!last) return;
     const term=searchKey(searchInput.value);
-    filtered=filter==='all'&&!term?last.rows:last.rows.filter(row=>
+    filtered=last.rows.filter(row=>
       (filter==='all'||row.status===(filter==='ok'?'OK':'ERRO')) &&
-      (!term||searchKey(row.campo).includes(term)||searchKey(row.tipoRegistro).includes(term)));
+      (!term||['campo','tipoRegistro','valorEsperado','valorEncontrado','linhaArquivo'].some(key=>searchKey(String(row[key])).includes(term))));
+    if(sortKey) filtered.sort((a,b)=>{
+      const x=a[sortKey], y=b[sortKey];
+      const cmp=sortKey==='linhaArquivo'?x-y:sortKey==='status'?sortStatus[x]-sortStatus[y]:collator.compare(x,y);
+      return ascending?cmp:-cmp;
+    });
     page=0;
     showRows();
   }
-  function showRows(printAll=false) {
+  function updateSort() {
+    for(const button of sortButtons) {
+      const th=button.closest('th');
+      if(button.dataset.sort===sortKey) th.setAttribute('aria-sort',ascending?'ascending':'descending');
+      else th.removeAttribute('aria-sort');
+    }
+  }
+  function rowsFor(scope) {
+    return scope==='all'?last.rows:last.rows.filter(row=>row.status===(scope==='errors'?'ERRO':'OK'));
+  }
+  function showRows(scope=null) {
     if(!last) return;
-    const all=printAll?last.rows:filtered, pages=Math.max(1,Math.ceil(all.length/pageSize));
+    const all=scope?rowsFor(scope):filtered, pages=Math.max(1,Math.ceil(all.length/pageSize));
     const fragment=document.createDocumentFragment();
     const start=page*pageSize;
-    const list=printAll?all:all.slice(start,start+pageSize);
+    const list=scope?all:all.slice(start,start+pageSize);
+    if(!list.length) {
+      const tr=document.createElement('tr'), td=document.createElement('td');
+      td.colSpan=7;
+      td.innerHTML='<div class="empty-state"><div class="empty-icon">🔍</div><p>Nenhum resultado encontrado</p></div>';
+      tr.append(td);
+      fragment.append(tr);
+    }
     for(const row of list) {
       const tr=document.createElement('tr');
       if(row.status==='ERRO') tr.className='row-error';
-      for(const [col,key] of reportCols.entries()) {
+      for(const key of reportCols) {
         const td=document.createElement('td');
-        td.dataset.label=reportLabels[col];
         if(key==='tipoRegistro') {
           const tag=document.createElement('span');
           const name=row.tipoRegistro;
           tag.className=`tag ${name.startsWith('Header')?'tag-header':name.startsWith('Trailer')?'tag-trailer':name.startsWith('Segmento')?'tag-detalhe':'tag-geral'}`;
           tag.textContent=name;
           td.append(tag);
+        } else if(key==='status') {
+          const badge=document.createElement('span');
+          badge.className=row.status==='ERRO'?'status-error':row.status==='OK'?'status-ok':'cn240-warning-text';
+          badge.textContent=row.status==='ERRO'?'✗ ERRO':row.status==='OK'?'✓ OK':'NÃO CONFERIDO';
+          td.append(badge);
         } else {
-          td.textContent=String(row[key]);
-          if(key==='linhaArquivo'||key==='posicao') td.className='mono';
-          if(key==='valorEsperado') td.className='mono val-exp';
-          if(key==='valorEncontrado') td.className=row.status==='ERRO'?'mono val-error':'mono val-ok';
-          if(key==='status') td.className=row.status==='ERRO'?'status-error':row.status==='OK'?'status-ok':'cn240-warning-text';
+          td.textContent=key==='linhaArquivo'&&!row[key]?'—':String(row[key]);
+          if(key==='linhaArquivo') td.className='mono';
+          if(key==='posicao') td.className='mono cn240-position';
+          if(key==='valorEsperado') td.className='mono val-exp cn240-value';
+          if(key==='valorEncontrado') td.className=`mono cn240-value ${row.status==='ERRO'?'val-error':'val-ok'}`;
         }
         tr.append(td);
       }
       fragment.append(tr);
     }
     $('cn240Rows').replaceChildren(fragment);
-    $('cn240Table').hidden=false;
-    $('cn240Empty').hidden=all.length>0;
-    if(printAll) return;
-    $('cn240PageLabel').textContent=all.length?`${(start+1).toLocaleString('pt-BR')}–${Math.min(start+pageSize,all.length).toLocaleString('pt-BR')} de ${all.length.toLocaleString('pt-BR')} checagens`:'0 checagens';
-    $('cn240PageNumber').textContent=`${page+1} / ${pages}`;
-    $('cn240PageNumber').hidden=!all.length;
+    if(scope) return;
+    $('cn240PageLabel').textContent=`${all.length?start+1:0}–${Math.min(start+pageSize,all.length)} de ${all.length}`;
+    const numberButtons=document.createDocumentFragment();
+    const first=Math.min(Math.max(0,page-3),Math.max(0,pages-7));
+    for(let p=first;p<Math.min(first+7,pages);p++) {
+      const button=document.createElement('button');
+      button.type='button';
+      button.className=p===page?'page-btn active':'page-btn';
+      button.dataset.page=String(p);
+      button.textContent=String(p+1);
+      button.setAttribute('aria-label',`Página ${p+1}`);
+      if(p===page) button.setAttribute('aria-current','page');
+      numberButtons.append(button);
+    }
+    $('cn240PageNumbers').replaceChildren(numberButtons);
     $('cn240Prev').disabled=page===0;
     $('cn240Next').disabled=page>=pages-1;
   }
@@ -4574,16 +4635,19 @@ const CN240 = (() => {
     $('cn240Y01Report').hidden=r.mode!=='R';
     $('cn240Y01Report').textContent=$('cn240Y01Rule').textContent;
     $('cn240ParamResult').textContent=paramSummary;
-    $('cn240PrintMeta').textContent=`Operador: ${operadorNome} · Relatório gerado em: ${new Date().toLocaleString('pt-BR')} · Uso interno e confidencial`;
-    $('cn240Meta').textContent=`${r.name} · ${type} do Banco Guanabara (612) · referência de layout: Santander H7815 v8.6 (banco correspondente)`;
-    for (const [id,key] of [['Records','lines'],['Batches','lots'],['Titles','titles'],['Errors','errors']])
-      $('cn240Count'+id).textContent=r[key].toLocaleString('pt-BR');
-    $('cn240IssueCount').textContent=`${r.matches.toLocaleString('pt-BR')} checagens OK · ${r.errors.toLocaleString('pt-BR')} ${r.errors===1?'erro':'erros'} · ${r.partial.toLocaleString('pt-BR')} ${r.partial===1?'aviso':'avisos'} de cobertura`;
+    $('cn240Meta').textContent=`${r.name} · ${r.lots} ${r.lots===1?'lote':'lotes'} · ${r.titles} ${r.titles===1?'título':'títulos'} · ${r.partial} ${r.partial===1?'aviso':'avisos'} de cobertura · Referência: Santander H7815 v8.6 (banco correspondente)`;
+    for (const [id,n] of [['Records',r.lines],['Fields',r.matches+r.errors],['OK',r.matches],['Errors',r.errors]])
+      $('cn240Count'+id).textContent=n.toLocaleString('pt-BR');
+    $('cn240Kind').textContent=type;
+    $('cn240Draft').hidden=!r.errors;
+    if(r.errors) buildDraft();
     searchInput.value='';
+    sortKey=''; updateSort();
     selectFilter('all');
     applyFilters(); result.hidden=false;
-    $('cn240Status').focus({preventScroll:true});
-    $('cn240Outcome').scrollIntoView({block:'start'});
+    $('cn240ReportTitle').focus({preventScroll:true});
+    $('cn240Summary').scrollIntoView({block:'start'});
+    showToast(r.errors?`${r.errors} erro(s) encontrado(s)`:r.partial?'Validação parcial. Confira os avisos.':'Arquivo validado sem erros.',r.errors?'error':r.partial?'warn':'success');
   }
   paramForm.addEventListener('submit',async(event)=>{
     event.preventDefault();
@@ -4607,29 +4671,115 @@ const CN240 = (() => {
   searchInput.addEventListener('input',applyFilters);
   $('cn240Prev').addEventListener('click',()=>{ if(page>0){page--;showRows();} });
   $('cn240Next').addEventListener('click',()=>{ if(last && (page+1)*pageSize<filtered.length){page++;showRows();} });
-  $('cn240Export').addEventListener('click',()=>{
+  for(const button of sortButtons) button.addEventListener('click',()=>{
+    const key=button.dataset.sort;
+    ascending=sortKey===key?!ascending:true;
+    sortKey=key;
+    updateSort(); applyFilters();
+  });
+  $('cn240PageNumbers').addEventListener('click',event=>{
+    const button=event.target.closest('[data-page]');
+    if(!button) return;
+    page=Number(button.dataset.page); showRows();
+    $('cn240PageNumbers').querySelector('[aria-current="page"]')?.focus();
+  });
+  $('cn240ClearReport').addEventListener('click',()=>{
+    invalidateParams(); filtered=[]; $('cn240Rows').replaceChildren();
+    $('cn240DraftText').value=''; $('cn240DraftFeedback').textContent='';
+    tell(''); run.focus();
+    addLog('Relatório limpo','Validação CNAB 240');
+    showToast('Relatório limpo','success');
+  });
+  function buildDraft() {
+    if(!last || !last.errors) return;
+    const limit=100, errors=rowsFor('errors');
+    const lines=errors.slice(0,limit).map(row=>`• Linha ${row.linhaArquivo || '—'} | ${row.tipoRegistro} | posição ${row.posicao} | ${row.campo}\n  Esperado: ${row.valorEsperado}\n  Encontrado: ${row.valorEncontrado}`);
+    $('cn240DraftText').value=[
+      'Prezados,',
+      `A validação do arquivo CNAB 240 ${last.name} encontrou ${last.errors} ${last.errors===1?'erro':'erros'}. Favor revisar os pontos abaixo e nos encaminhar o arquivo corrigido.`,
+      lines.join('\n\n'),
+      ...(errors.length>limit?[`Esta prévia lista os primeiros ${limit} erros. A lista completa está disponível em Exportar Erros.`]:[]),
+      'Atenciosamente,','Banco Guanabara S.A.'
+    ].join('\n\n');
+    $('cn240DraftFeedback').textContent='';
+  }
+  $('cn240BuildDraft').addEventListener('click',buildDraft);
+  $('cn240CopyDraft').addEventListener('click',async()=>{
+    const draft=$('cn240DraftText');
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      $('cn240DraftFeedback').textContent='E-mail copiado. Revise antes de enviar.';
+      addLog('Rascunho de e-mail copiado','Validação CNAB 240');
+    } catch {
+      draft.focus(); draft.select();
+      $('cn240DraftFeedback').textContent='Não foi possível copiar automaticamente. O texto foi selecionado para você copiar.';
+    }
+  });
+  function exportCSV(scope) {
     if(!last) return;
+    const rows=rowsFor(scope);
+    if(!rows.length) { showToast('Nenhum erro encontrado!','success'); return; }
     const lines=[['USO INTERNO / DADOS CONFIDENCIAIS'],['Arquivo CNAB 240 do Banco Guanabara (612) · referência de layout: Santander H7815 v8.6 (banco correspondente)'],
       ['Operador',operadorNome],['Gerado em',new Date().toLocaleString('pt-BR')],['Arquivo',last.name],
       ['Registros',last.lines,'Lotes',last.lots,'Títulos',last.titles,'Erros',last.errors,'Sem cobertura',last.partial],
       ['Resultado',$('cn240Status').textContent],['Comparações com parâmetros',last.paramChecks,'Divergências',last.paramErrors],['Esta conferência não substitui a homologação do banco.'],
+      ['Escopo',scope==='errors'?'Somente Erros':'Todos os registros'],
       ...(last.mode==='R'?[['Regra do Y-01',$('cn240Y01Rule').textContent]]:[]),
       reportLabels];
-    const safe=v=>csvSeguro(String(v??'').replace(/^([\t\r\n ]+)(?=[=+\-@])/,"'$1"));
+    const safe=v=>csvSeguro(String(v??'').replace(/^([\t\r\n ]+)(?=[=+\-@])/ ,"'$1"));
     const encode=r=>r.map(safe).join(',')+'\r\n';
     const parts=['\uFEFF',lines.map(encode).join('')];
-    for(let i=0;i<last.rows.length;i+=5000) {
-      parts.push(last.rows.slice(i,i+5000).map(row=>encode(reportCols.map(key=>row[key]))).join(''));
-    }
+    for(let i=0;i<rows.length;i+=5000) parts.push(rows.slice(i,i+5000).map(row=>encode(reportCols.map(key=>row[key]))).join(''));
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob(parts,{type:'text/csv;charset=utf-8;'}));
-    link.download=`CNAB240_Validacao_${new Date().toISOString().slice(0,10)}.csv`;
+    link.download=`CNAB240_${scope==='errors'?'Erros':'Validacao'}_${new Date().toISOString().slice(0,10)}.csv`;
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),10000);
-    addLog('Exportação CSV','Validação CNAB 240');
+    addLog(scope==='errors'?'Exportação de Erros':'Exportação CSV',`Validação CNAB 240 | ${rows.length} registros`);
+    showToast(scope==='errors'?`${rows.length} erro(s) exportado(s)`:'CSV exportado!','success');
+  }
+  $('cn240Export').addEventListener('click',()=>exportCSV('all'));
+  $('cn240ExportErrors').addEventListener('click',()=>exportCSV('errors'));
+  $('cn240Print').addEventListener('click',()=>{ if(last) abrirModalImpressao('240'); });
+  function printMeta(scope,count) {
+    const label={all:'Todos os registros',errors:'Somente Erros',ok:'Somente OK'}[scope];
+    const fields=[['Arquivo',last.name],['Tipo de arquivo',$('cn240Kind').textContent],['Gerado em',new Date().toLocaleString('pt-BR')],
+      ['Operador',operadorNome],['Escopo',`${label} (${count} de ${last.rows.length} checagens)`],['Resultado',$('cn240Status').textContent]];
+    $('cn240PrintMeta').replaceChildren(...fields.map(([key,value])=>{
+      const span=document.createElement('span'), title=document.createElement('strong');
+      title.textContent=key+': ';
+      span.append(title,value);
+      return span;
+    }));
+  }
+  window.cn240ReportPrint={
+    open() {
+      if(!last) return;
+      $('printNoData').style.display='none';
+      $('printOptionRow').style.display='flex';
+      $('btnConfirmarImpressao').disabled=false;
+      $('btnConfirmarImpressao').style.opacity='1';
+      $('printModalSub').textContent=`Arquivo: ${last.name} · ${last.matches+last.errors} campos validados · ${last.errors} erro(s) encontrado(s)${last.partial?` · ${last.partial} aviso(s) de cobertura`:''}.`;
+      document.querySelector('input[name="printScope"][value="all"]').checked=true;
+      $('printOptionsModal').classList.remove('hidden');
+      addLog('Modal impressão aberto','Validação CNAB 240');
+    },
+    run() {
+      if(!last) return;
+      const scope=document.querySelector('input[name="printScope"]:checked').value;
+      const count=rowsFor(scope).length;
+      if(!count) { showToast(scope==='errors'?'Nenhum erro encontrado para imprimir!':'Nenhum registro OK encontrado!', 'warn'); return; }
+      $('printOptionsModal').classList.add('hidden');
+      addLog('Impressão A4',`Validação CNAB 240 | ${scope} | ${count} registros`);
+      printScope=scope;
+      setTimeout(()=>{try { window.print(); } finally {printScope='all'; showRows();}},150);
+    }
+  };
+  window.addEventListener('beforeprint',()=>{
+    if(!last || !$('cn240Instruction').hidden || $('cn240Panel').hidden || !document.body.classList.contains('cn240-mode')) return;
+    printMeta(printScope,rowsFor(printScope).length);
+    showRows(printScope);
   });
-  $('cn240Print').addEventListener('click',()=>{ if(last) window.print(); });
-  window.addEventListener('beforeprint',()=>{if(last && document.body.classList.contains('cn240-mode')) showRows(true);});
   window.addEventListener('afterprint',()=>{if(last && document.body.classList.contains('cn240-mode')) showRows();});
 })();
 </script>
