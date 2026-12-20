@@ -732,26 +732,32 @@
 .cnab-format-bar .cnab-choice { background:rgba(255,255,255,.10); color:white; border:1px solid rgba(255,255,255,.6); min-height:34px; }
 .cnab-format-bar .cnab-choice.selected { background:#fff; color:var(--accent); }
 .cnab-format-bar .cnab-choice:focus-visible { outline:2px solid white; outline-offset:3px; }
-.cn240-mode header .tab-bar, .cn240-mode > .tab-content { display:none !important; }
-.cn240 [hidden], .cn240[hidden] { display:none !important; }
-.cn240 .cn240-body { padding:16px 20px 20px; }
-.cn240-intro { font-weight:650; margin:0 0 5px; }
-.cn240-source { color:var(--muted); margin:0 0 14px; font-size:13px; }
-.cn240-source a { font-weight:600; color:var(--accent); }
-.cn240-notice { margin:0 0 16px; line-height:1.55; background:#fff5df; border-left:4px solid #b7770d; border-radius:5px; padding:10px 13px; color:#442c08; font-size:13px; }
-.cn240-params { margin:16px 0; padding:14px; border:1px solid var(--border2); border-radius:8px; }
-.cn240-params-heading { display:flex; justify-content:space-between; align-items:center; gap:8px 12px; flex-wrap:wrap; }
-.cn240-params-heading h4 { margin:0; font-size:15px; color:var(--accent); }
-.cn240-params-desc { margin:8px 0 0; }
-.cn240-params-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:14px; }
-.cn240-params-grid .cn240-wide { grid-column:span 2; }
-.cn240-params-grid .field { min-width:0; }
-.cn240-params-grid select { background:#fff; border:1px solid var(--border2); border-radius:7px; padding:8px 11px; color:var(--text); font:13px var(--mono); width:100%; }
-.cn240-params-grid select:focus-visible { outline:2px solid var(--accent2); outline-offset:1px; }
-@media screen and (max-width:640px) {
-  .cn240-params-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.cn240-mode .tab-bar .only400, .tab-bar [hidden] { display:none !important; }
+body:not(.cn240-mode) .only240 { display:none !important; }
+.cn240-mode > .tab-content:not(#tab-log) { display:none !important; }
+@media screen {
+  .cn240-mode #tab-log { display:none; }
+  .cn240-mode.cn240-audit #tab-log { display:block; }
 }
-.cn240 .cn240-drop { padding:20px 12px; }
+.cn240 [hidden], .cn240[hidden] { display:none !important; }
+.cn240.container { padding-top:20px; }
+.cn240 .cn240-info-header { cursor:default; }
+.cn240 .cn240-config summary { list-style:none; }
+.cn240 .cn240-config summary::-webkit-details-marker { display:none; }
+.cn240 .cn240-config summary:focus-visible { outline:2px solid var(--accent2); outline-offset:-3px; }
+.cn240 .cn240-config summary::after { content:'▶'; }
+.cn240 .cn240-config[open] summary::after { content:'▼'; }
+.cn240-config-title { font-size:12px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:1px; }
+.cn240-config .field { max-width:100%; min-width:0; }
+.cn240-config .field select { background:#fff; border:1px solid var(--border2); border-radius:7px; padding:8px 11px; color:var(--text); font:13px var(--mono); width:100%; }
+.cn240-config .field select:focus-visible { border-color:var(--accent2); outline:none; box-shadow:0 0 0 3px rgba(91,0,0,.12); }
+.cn240-intro { font-weight:650; margin:0 0 5px; }
+.cn240-source { color:var(--muted); margin:12px 0 0; font-size:13px; }
+.cn240-source a { font-weight:600; color:var(--accent); }
+.cn240-notice { margin:0; line-height:1.55; background:#fff5df; border-left:4px solid #b7770d; border-radius:5px; padding:10px 13px; color:#442c08; font-size:13px; }
+.cn240 .cn240-guide { display:grid; gap:14px; }
+.cn240-guide p, .cn240-guide ol { font-size:13px; line-height:1.55; }
+.cn240-guide ol { padding-left:20px; }
 .cn240-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; }
 .cn240-actions input { font:inherit; font-size:13px; max-width:100%; }
 .cn240-actions input::file-selector-button { cursor:pointer; background:white; color:var(--accent); border:1px solid var(--border2); border-radius:7px; padding:8px; margin-right:7px; }
@@ -775,7 +781,6 @@
 .cn240 #cn240PageNumber { cursor:default; }
 @media screen and (max-width:640px) {
   .cnab-format-bar { justify-content:center; width:calc(100% - 24px); }
-  .cn240 .cn240-body { padding:13px; }
   .cn240-actions { align-items:center; }
   .cn240 .cn240-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .cn240 .table-wrap table { min-width:0; }
@@ -790,7 +795,8 @@
   @page cn240Report { size:A4 portrait; margin:10mm 10mm 15mm;
     @bottom-center { content:"Banco Guanabara S.A. · Validação estrutural CNAB 240 · Uso interno · Página " counter(page) " de " counter(pages); font:7pt Arial,sans-serif; color:#777; }
   }
-  .cnab-format-bar,.cn240 .cn240-body { display:none !important; }
+  .cnab-format-bar,.cn240 .cn240-config,#cn240Instruction { display:none !important; }
+  .cn240.container { padding-top:0; }
   .cn240-mode .cn240 { page:cn240Report; }
   .cn240 > .card { display:none !important; }
   .cn240 .cn240-outcome { display:block !important; padding:4pt 0 !important; }
@@ -952,52 +958,68 @@
     <button type="button" class="btn btn-sm cnab-choice" id="cnabMode240" aria-pressed="false" aria-controls="cn240Panel">CNAB 240</button>
   </div>
   <div class="tab-bar">
-    <button class="tab-btn active" onclick="switchTab('tab-entrada', this)">📥 Entrada</button>
-    <button class="tab-btn" onclick="switchTab('tab-instrucao', this)">📋 Instrução</button>
-    <button class="tab-btn" onclick="switchTab('tab-log', this)">📋 Log de Auditoria</button>
-    <button class="tab-btn" onclick="switchTab('tab-visual', this); V_render()">🔍 Análise Visual</button>
-    <button class="tab-btn" onclick="switchTab('tab-boleto', this)">🧾 Boleto</button>
+    <button class="tab-btn only400 active" onclick="switchTab('tab-entrada', this)">📥 Entrada</button>
+    <button class="tab-btn only400" onclick="switchTab('tab-instrucao', this)">📋 Instrução</button>
+    <button class="tab-btn only400" onclick="switchTab('tab-log', this)">📋 Log de Auditoria</button>
+    <button class="tab-btn only400" onclick="switchTab('tab-visual', this); V_render()">🔍 Análise Visual</button>
+    <button class="tab-btn only400" onclick="switchTab('tab-boleto', this)">🧾 Boleto</button>
+    <button type="button" class="tab-btn only240 active" data-cn240-tab="entrada" aria-controls="cn240Panel" aria-pressed="true" hidden>📥 Entrada</button>
+    <button type="button" class="tab-btn only240" data-cn240-tab="instrucao" aria-controls="cn240Instruction" aria-pressed="false" hidden>📋 Instrução</button>
+    <button type="button" class="tab-btn only240" data-cn240-tab="log" aria-controls="tab-log" aria-pressed="false" hidden>📋 Log de Auditoria</button>
   </div>
 </header>
-<section class="container cn240 only240" id="cn240Panel" aria-labelledby="cn240Title" hidden>
-  <div class="card">
-    <div class="card-header"><h3 id="cn240Title">Cobrança CNAB 240</h3></div>
-    <div class="cn240-body">
-      <p class="cn240-intro">Remessa e retorno do Banco Guanabara (612) · referência de layout: Santander H7815 v8.6 (banco correspondente).</p>
-      <p class="cn240-source"><a href="https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-cob240ptbr/26-11-09_122825_h7815_layout_cobranca_cnab_240_posicoes_padrao_santander_multibanco_out_2026_v_8_6_portugues.pdf" target="_blank" rel="noopener noreferrer">Referência de layout: manual Santander H7815 v8.6 · Out/2026</a></p>
-      <aside class="cn240-notice"><strong>Validação de layout, não homologação.</strong> O arquivo CNAB 240 deve trazer 612 (Banco Guanabara) nas posições 1–3 de cada registro. O manual do Santander, banco correspondente, é só uma referência de layout. Confirme o formato aceito e os dados do convênio com o banco antes de transmitir.<br><span id="cn240Y01Rule">Na remessa, este validador exige o segmento Y-01 sempre que o segmento Q informar um beneficiário final, independentemente da data de geração.</span></aside>
-      <form id="cn240Params" class="cn240-params" autocomplete="off" aria-labelledby="cn240ParamsTitle">
-        <div class="cn240-params-heading">
-          <h4 id="cn240ParamsTitle">Parâmetros de validação</h4>
-          <button class="btn btn-outline btn-sm" type="reset" id="cn240ParamsClear">Limpar parâmetros</button>
-        </div>
-        <p class="field-hint cn240-params-desc">Preencha apenas os dados que quer conferir. Campos vazios ou que não se aplicam ao tipo do arquivo não são comparados. O layout continua sendo validado.</p>
-        <div class="cn240-params-grid">
-          <div class="field cn240-wide"><label for="cn240Company">Razão social / nome</label><input id="cn240Company" name="company" placeholder="Ex.: EMPRESA LTDA" maxlength="30" spellcheck="false"><span class="field-hint">Até 30 caracteres · headers do arquivo e do lote</span></div>
-          <div class="field cn240-wide"><label for="cn240Doc">CNPJ ou CPF</label><input id="cn240Doc" name="doc" placeholder="Com ou sem pontuação" maxlength="18" spellcheck="false" autocapitalize="characters"><span class="field-hint">Aceita CNPJ alfanumérico · headers do arquivo e do lote</span></div>
-          <div class="field cn240-wide"><label for="cn240Transmission">Código de transmissão</label><input id="cn240Transmission" name="transmission" placeholder="Conforme os dados do convênio" maxlength="15" inputmode="numeric" pattern="[0-9]{15}"><span class="field-hint">15 dígitos · headers da remessa</span></div>
-          <div class="field cn240-wide"><label for="cn240Beneficiary">Código do beneficiário</label><input id="cn240Beneficiary" name="beneficiary" placeholder="Até 9 dígitos" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}"><span class="field-hint">9 posições · headers do retorno</span></div>
-          <div class="field cn240-wide"><label for="cn240WalletR">Carteira na remessa</label><select id="cn240WalletR" name="walletR"><option value="">Não conferir carteira</option><option value="1">1 · Simples</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Simples rápida com registro</option><option value="6">6 · Caucionada rápida</option><option value="7">7 · Transferência sem devolução (descontinuada)</option><option value="8">8 · Cessão</option><option value="9">9 · Transferência com devolução</option><option value="B">B · Simples sem registro (pré-impresso / sem pré-impresso)</option></select><span class="field-hint">Segmento P · posição 58</span></div>
-          <div class="field cn240-wide"><label for="cn240WalletT">Carteira no retorno</label><select id="cn240WalletT" name="walletT"><option value="">Não conferir carteira</option><option value="1">1 · Simples sem registro</option><option value="2">2 · Simples com registro</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Simples rápida com registro (pré-impresso)</option><option value="6">6 · Caucionada rápida</option><option value="7">7 · Transferência sem devolução (descontinuada)</option><option value="8">8 · Cessão</option><option value="9">9 · Transferência com devolução</option><option value="B">B · Simples sem registro (pré-impresso / sem pré-impresso)</option></select><span class="field-hint">Segmento T · posição 54</span></div>
-          <div class="field"><label for="cn240Agency">Agência</label><input id="cn240Agency" name="agency" placeholder="Até 4 dígitos" maxlength="4" inputmode="numeric" pattern="[0-9]{1,4}"></div>
-          <div class="field"><label for="cn240AgencyDV">DV da agência</label><input id="cn240AgencyDV" name="agencyDV" maxlength="1" inputmode="numeric" pattern="[0-9]"></div>
-          <div class="field"><label for="cn240Account">Conta corrente</label><input id="cn240Account" name="account" placeholder="Até 9 dígitos" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}"></div>
-          <div class="field"><label for="cn240AccountDV">DV da conta</label><input id="cn240AccountDV" name="accountDV" maxlength="1" inputmode="numeric" pattern="[0-9]"></div>
-        </div>
-        <p class="field-hint cn240-params-desc">Agência, conta e DVs: segmento P na remessa; headers e segmento T no retorno. Agência, conta e código do beneficiário recebem zeros à esquerda se necessário.</p>
-      </form>
-      <div class="drop-zone cn240-drop" id="cn240Drop">
-        <div class="drop-title">Arraste ou escolha o arquivo</div>
-        <div class="drop-sub">.REM, .RET ou .TXT · até 10 MB · conferência no navegador</div>
-        <div class="cn240-actions">
-          <input type="file" id="cn240File" accept=".rem,.ret,.txt" hidden>
-          <button type="button" id="cn240Select" class="btn btn-outline" aria-controls="cn240File">Selecionar arquivo</button>
-          <button type="submit" form="cn240Params" id="cn240Run" class="btn btn-primary" disabled>Validar CNAB 240</button>
-        </div>
-        <p id="cn240FileLabel" hidden></p>
+<section class="container cn240 only240" id="cn240Panel" aria-label="Entrada CNAB 240" hidden>
+  <details class="card cn240-config" open>
+    <summary class="card-header" id="cn240ParamsTitle"><span class="cn240-config-title">Parâmetros de Validação</span></summary>
+    <form id="cn240Params" class="card-body config-grid" autocomplete="off" aria-labelledby="cn240ParamsTitle">
+      <div class="config-section-title">Empresa / Cedente</div>
+      <div class="config-row">
+        <div class="field" style="width:280px"><label for="cn240Company">Razão social / nome</label><input placeholder="Ex: EMPRESA LTDA" id="cn240Company" name="company" maxlength="30" spellcheck="false"><span class="field-hint">Pos. 73–102 (Header do arquivo) · 74–103 (Header do lote)</span></div>
+        <div class="field" style="width:280px"><label for="cn240Doc">CNPJ ou CPF</label><input placeholder="Ex: 12345678000195 ou AB1234567890CD" id="cn240Doc" name="doc" maxlength="18" spellcheck="false" autocapitalize="characters"><span class="field-hint">Pos. 18–32 (Header do arquivo) · 19–33 (Header do lote). Aceita CNPJ alfanumérico.</span></div>
       </div>
-      <p id="cn240Message" role="status" aria-live="polite" hidden></p>
+      <hr class="config-divider">
+      <div class="config-section-title">Convênio e Carteira</div>
+      <div class="config-row">
+        <div class="field" style="width:280px"><label for="cn240Transmission">Código de transmissão</label><input placeholder="Ex: 000000000000001" id="cn240Transmission" name="transmission" maxlength="15" inputmode="numeric" pattern="[0-9]{15}"><span class="field-hint">Pos. 33–47 (Header do arquivo) · 54–68 (Header do lote) · remessa</span></div>
+        <div class="field" style="width:280px"><label for="cn240Beneficiary">Código do beneficiário</label><input placeholder="Ex: 000000001" id="cn240Beneficiary" name="beneficiary" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}"><span class="field-hint">Pos. 53–61 (Header do arquivo) · 34–42 (Header do lote) · retorno</span></div>
+      </div>
+      <div class="config-row">
+        <div class="field" style="width:290px"><label for="cn240WalletR">Carteira na remessa</label><select id="cn240WalletR" name="walletR"><option value="">Não conferir carteira</option><option value="1">1 · Simples</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Simples rápida com registro</option><option value="6">6 · Caucionada rápida</option><option value="7">7 · Transferência sem devolução (descontinuada)</option><option value="8">8 · Cessão</option><option value="9">9 · Transferência com devolução</option><option value="B">B · Simples sem registro (pré-impresso / sem pré-impresso)</option></select><span class="field-hint">Pos. 58 (Segmento P)</span></div>
+        <div class="field" style="width:290px"><label for="cn240WalletT">Carteira no retorno</label><select id="cn240WalletT" name="walletT"><option value="">Não conferir carteira</option><option value="1">1 · Simples sem registro</option><option value="2">2 · Simples com registro</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Simples rápida com registro (pré-impresso)</option><option value="6">6 · Caucionada rápida</option><option value="7">7 · Transferência sem devolução (descontinuada)</option><option value="8">8 · Cessão</option><option value="9">9 · Transferência com devolução</option><option value="B">B · Simples sem registro (pré-impresso / sem pré-impresso)</option></select><span class="field-hint">Pos. 54 (Segmento T)</span></div>
+      </div>
+      <hr class="config-divider">
+      <div class="config-section-title">Agência e Conta Corrente</div>
+      <div class="config-row">
+        <div class="field" style="width:235px"><label for="cn240Agency">Agência</label><input placeholder="Ex: 0001" id="cn240Agency" name="agency" maxlength="4" inputmode="numeric" pattern="[0-9]{1,4}"><span class="field-hint">Pos. 18–21 (P/T) · 33–36 / 54–57 (Headers de retorno)</span></div>
+        <div class="field" style="width:235px"><label for="cn240AgencyDV">DV da agência</label><input placeholder="Ex: 0" id="cn240AgencyDV" name="agencyDV" maxlength="1" inputmode="numeric" pattern="[0-9]"><span class="field-hint">Pos. 22 (P/T) · 37 / 58 (Headers de retorno)</span></div>
+        <div class="field" style="width:235px"><label for="cn240Account">Conta corrente</label><input placeholder="Ex: 000000123" id="cn240Account" name="account" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}"><span class="field-hint">Pos. 23–31 (P/T) · 38–46 / 59–67 (Headers de retorno)</span></div>
+        <div class="field" style="width:235px"><label for="cn240AccountDV">DV da conta</label><input placeholder="Ex: 0" id="cn240AccountDV" name="accountDV" maxlength="1" inputmode="numeric" pattern="[0-9]"><span class="field-hint">Pos. 32 (P/T) · 47 / 68 (Headers de retorno)</span></div>
+      </div>
+      <p class="field-hint">Preencha só os dados que quer comparar. O layout é validado mesmo se os parâmetros estiverem em branco. Zeros à esquerda são completados na agência, na conta e no código do beneficiário.</p>
+      <hr class="config-divider">
+      <div class="config-row">
+        <button class="btn btn-danger btn-sm" type="reset" id="cn240ParamsClear">✕ Limpar Parâmetros</button>
+      </div>
+    </form>
+  </details>
+  <div class="card">
+    <div class="card-header cn240-info-header"><h3>Cobrança CNAB 240</h3></div>
+    <div class="card-body">
+      <aside class="cn240-notice"><strong>Validação de layout, não homologação.</strong> O arquivo CNAB 240 deve trazer 612 (Banco Guanabara) nas posições 1–3 de cada registro. O manual do Santander, banco correspondente, é só uma referência de layout. Confirme o formato aceito e os dados do convênio com o banco antes de transmitir.<br><span id="cn240Y01Rule">Na remessa, este validador exige o segmento Y-01 sempre que o segmento Q informar um beneficiário final, independentemente da data de geração.</span></aside>
+      <p class="cn240-source"><a href="https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-cob240ptbr/26-11-09_122825_h7815_layout_cobranca_cnab_240_posicoes_padrao_santander_multibanco_out_2026_v_8_6_portugues.pdf" target="_blank" rel="noopener noreferrer">Referência de layout: manual Santander H7815 v8.6 · Out/2026</a></p>
     </div>
+  </div>
+  <div class="drop-zone" id="cn240Drop">
+    <span class="drop-icon" aria-hidden="true">📂</span>
+    <div class="drop-title">Arraste o arquivo de remessa ou retorno aqui</div>
+    <div class="drop-sub">Formatos aceitos: .rem · .ret · .txt · até 10 MB</div>
+    <div class="cn240-actions">
+      <input type="file" id="cn240File" accept=".rem,.ret,.txt" hidden>
+      <button type="button" id="cn240Select" class="btn btn-primary" aria-controls="cn240File">Selecionar Arquivo</button>
+      <button type="submit" form="cn240Params" id="cn240Run" class="btn btn-outline" disabled>Validar CNAB 240</button>
+    </div>
+    <p id="cn240FileLabel" hidden></p>
+    <p id="cn240Message" role="status" aria-live="polite" hidden></p>
   </div>
   <section id="cn240Result" aria-labelledby="cn240Status" hidden>
     <h2 id="cn240PrintHeader">Banco Guanabara (612) · Relatório CNAB 240 · referência de layout: Santander H7815 v8.6 (banco correspondente)</h2>
@@ -1049,6 +1071,22 @@
       </div>
     </div>
   </section>
+</section>
+
+<section class="container cn240 only240" id="cn240Instruction" aria-labelledby="cn240InstructionTitle" hidden>
+  <div class="card">
+    <div class="card-header cn240-info-header"><h3 id="cn240InstructionTitle">Instrução · CNAB 240</h3></div>
+    <div class="card-body cn240-guide">
+      <p class="cn240-intro">Remessa e retorno do Banco Guanabara (612).</p>
+      <ol>
+        <li>Na aba Entrada, preencha os parâmetros que deseja comparar com o arquivo.</li>
+        <li>Selecione ou arraste um arquivo .REM, .RET ou .TXT e clique em Validar CNAB 240.</li>
+        <li>No relatório, confira o esperado e o encontrado campo a campo. Use o filtro Erros para ver só as divergências ou exporte o relatório completo em CSV ou A4.</li>
+      </ol>
+      <p class="cn240-notice">O código do banco deve ser 612 nas posições 1–3 de cada registro. Na remessa, se o Q informar beneficiário final, o Y-01 é obrigatório para esta validação, qualquer que seja a data de geração. A conferência não substitui a homologação do banco.</p>
+      <p class="cn240-source"><a href="https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-cob240ptbr/26-11-09_122825_h7815_layout_cobranca_cnab_240_posicoes_padrao_santander_multibanco_out_2026_v_8_6_portugues.pdf" target="_blank" rel="noopener noreferrer">Referência de layout: manual Santander H7815 v8.6 · Out/2026</a></p>
+    </div>
+  </div>
 </section>
 
 
@@ -4396,16 +4434,35 @@ const CN240 = (() => {
   }
   paramForm.addEventListener('input',()=>{updateDocValidity(); invalidateParams();});
   paramForm.addEventListener('reset',()=>{docInput.setCustomValidity(''); invalidateParams();});
+  paramForm.addEventListener('invalid',()=>{paramForm.closest('details').open=true;},true);
   const reportCols=['tipoRegistro','linhaArquivo','posicao','campo','valorEsperado','valorEncontrado','status'];
   const reportLabels=['Registro','Linha','Posição','Campo','Valor esperado','Valor encontrado','Status'];
   const pageSize=25;
   const filters=[...$('cn240Filters').querySelectorAll('button')], searchInput=$('cn240Search');
   const searchKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   let file=null, last=null, page=0, generation=0, filter='all', filtered=[];
+  const cn240Tabs=[...document.querySelectorAll('[data-cn240-tab]')];
+  const cn240TabLabels={entrada:'Entrada',instrucao:'Instrução',log:'Log de Auditoria'};
+  function show240Tab(next) {
+    $('cn240Panel').hidden=next!=='entrada';
+    $('cn240Instruction').hidden=next!=='instrucao';
+    document.body.classList.toggle('cn240-audit',next==='log');
+    for(const tab of cn240Tabs) {
+      const active=tab.dataset.cn240Tab===next;
+      tab.classList.toggle('active',active);
+      tab.setAttribute('aria-pressed',String(active));
+    }
+  }
+  for(const tab of cn240Tabs) tab.addEventListener('click',()=>{
+    const next=tab.dataset.cn240Tab;
+    show240Tab(next);
+    addLog('Navegação',`Acessou aba ${cn240TabLabels[next]} · CNAB 240`);
+  });
   function setMode(mode) {
     const is240=mode==='240';
     document.body.classList.toggle('cn240-mode',is240);
-    $('cn240Panel').hidden=!is240;
+    for (const tab of cn240Tabs) tab.hidden=!is240;
+    show240Tab(is240?'entrada':null);
     $('cnabMode400').setAttribute('aria-pressed',String(!is240));
     $('cnabMode240').setAttribute('aria-pressed',String(is240));
     $('cnabMode400').classList.toggle('selected',!is240);
