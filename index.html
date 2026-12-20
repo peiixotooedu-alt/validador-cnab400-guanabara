@@ -953,8 +953,8 @@
   <div class="card">
     <div class="card-header"><h3 id="cn240Title">Cobrança CNAB 240</h3></div>
     <div class="cn240-body">
-      <p class="cn240-intro">Remessa e retorno de cobrança · Perfil do correspondente Santander (033).</p>
-      <p class="cn240-source"><a href="https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-cob240ptbr/26-11-09_122825_h7815_layout_cobranca_cnab_240_posicoes_padrao_santander_multibanco_out_2026_v_8_6_portugues.pdf" target="_blank" rel="noopener noreferrer">Manual Santander H7815 v8.6 · Out/2026</a></p>
+      <p class="cn240-intro">Ferramenta do Banco Guanabara · remessa e retorno no perfil do banco correspondente Santander (033).</p>
+      <p class="cn240-source"><a href="https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-cob240ptbr/26-11-09_122825_h7815_layout_cobranca_cnab_240_posicoes_padrao_santander_multibanco_out_2026_v_8_6_portugues.pdf" target="_blank" rel="noopener noreferrer">Manual do correspondente Santander H7815 v8.6 · Out/2026</a></p>
       <aside class="cn240-notice"><strong>Validação de layout, não homologação.</strong> O CNAB 240 confere o código 033 nas posições 1–3. O CNAB 400 continua no padrão Guanabara (612). Antes de usar em produção, confirme o layout e os dados do convênio com o banco.</aside>
       <form id="cn240Params" class="cn240-params" autocomplete="off" aria-labelledby="cn240ParamsTitle">
         <div class="cn240-params-heading">
@@ -990,7 +990,7 @@
     </div>
   </div>
   <section id="cn240Result" aria-labelledby="cn240Status" hidden>
-    <h2 id="cn240PrintHeader">Banco Guanabara · Relatório CNAB 240 · Santander (033)</h2>
+    <h2 id="cn240PrintHeader">Banco Guanabara · Relatório CNAB 240 · banco correspondente Santander (033)</h2>
     <div class="card cn240-outcome" id="cn240Outcome">
       <h3 id="cn240Status" tabindex="-1"></h3>
       <p id="cn240Explanation"></p>
@@ -4454,7 +4454,7 @@ const CN240 = (() => {
       'A conferência local não confirma aceitação do arquivo pelo banco.';
     $('cn240ParamResult').textContent=paramSummary;
     $('cn240PrintMeta').textContent=`Operador: ${operadorNome} · Relatório gerado em: ${new Date().toLocaleString('pt-BR')} · Uso interno e confidencial`;
-    $('cn240Meta').textContent=`${r.name} · ${type} · Santander H7815 v8.6 · Banco 033`;
+    $('cn240Meta').textContent=`${r.name} · ${type} · ferramenta do Banco Guanabara · perfil do correspondente Santander H7815 v8.6 (033)`;
     for (const [id,key] of [['Records','lines'],['Batches','lots'],['Titles','titles'],['Errors','errors']])
       $('cn240Count'+id).textContent=r[key].toLocaleString('pt-BR');
     const total=r.errors+r.partial;
@@ -4486,7 +4486,7 @@ const CN240 = (() => {
   $('cn240Next').addEventListener('click',()=>{ if(last && (page+1)*pageSize<last.issues.length){page++;showRows();} });
   $('cn240Export').addEventListener('click',()=>{
     if(!last) return;
-    const lines=[['USO INTERNO / DADOS CONFIDENCIAIS'],['Validação estrutural CNAB 240 · Santander H7815 v8.6 · Banco 033'],
+    const lines=[['USO INTERNO / DADOS CONFIDENCIAIS'],['Ferramenta do Banco Guanabara · validação do layout do correspondente Santander H7815 v8.6 (033)'],
       ['Operador',operadorNome],['Gerado em',new Date().toLocaleString('pt-BR')],['Arquivo',last.name],
       ['Registros',last.lines,'Lotes',last.lots,'Títulos',last.titles,'Erros',last.errors,'Sem cobertura',last.partial],
       ['Resultado',$('cn240Status').textContent],['Comparações com parâmetros',last.paramChecks,'Divergências',last.paramErrors],['Esta conferência não substitui a homologação do banco.'],
