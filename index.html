@@ -4114,6 +4114,8 @@ const CN240 = (() => {
   const REM_MOV='01 02 04 05 06 07 08 09 10 11 12 15 16 17 18 31 47 48 49 65 66 67 98'.split(' ');
   const RET_MOV='02 03 04 05 06 08 09 11 12 13 14 17 19 20 23 24 25 26 27 28 29 30 32 40 51 52 53 57 58 61 68 69 70 71 72 74 75 76 77 78 80 81 82 83 84 90 91 92 93 94 98 A4'.split(' ');
   const WALLET_R='1 3 4 5 6 7 8 9 B'.split(' '), WALLET_T='1 2 3 4 5 6 7 8 9 B'.split(' ');
+  const STOCK_PAIRS=['B1','B3','53']; // Nota 45: só registro de estoque.
+  const PERCENT_SCALE=10000n; // 100,00% nas posições de desconto com duas casas.
   const TYPES={'0':'Header de arquivo','1':'Header de lote','3':'Detalhe','5':'Trailer de lote','9':'Trailer de arquivo'};
   // n: digits; a/t: optional/required uppercase text; c: printable case-sensitive text
   // (Pix, URLs, e-mail); b: spaces; d: date; o: date or zeros.
@@ -4175,6 +4177,11 @@ const CN240 = (() => {
   const expected={n:'Somente dígitos, com zeros à esquerda',a:'Texto em maiúsculas, sem acentos',b:'Somente espaços',
     t:'Texto obrigatório em maiúsculas, sem acentos',c:'Texto ASCII',d:'Data válida (DDMMAAAA)',o:'Data válida (DDMMAAAA) ou zeros'};
   const z=(value,width)=>String(value).padStart(width,'0');
+  function plusTenYears(key) {
+    const year=+key.slice(0,4)+10, month=+key.slice(4,6), day=+key.slice(6,8);
+    const lastDay=new Date(Date.UTC(year,month,0)).getUTCDate();
+    return z(year,5)+z(month,2)+z(Math.min(day,lastDay),2);
+  }
   const companyKey=s=>s.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/ +/g,' ');
   const documentKey=s=>s.trim().toUpperCase().replace(/[.\/\- ]/g,'');
   function docDV(id) {
@@ -4255,7 +4262,27 @@ const CN240 = (() => {
         if(date(d)&&['1','2'].includes(c)&&t) {
           record(!t.discounts.has(d),'Datas de desconto distintas',a,b,'Uma data diferente por desconto'); t.discounts.add(d);
         }
-        if(NUM.test(at(b+1,endValue))) record(BigInt(at(b+1,endValue))>0n,'Valor do desconto',b+1,endValue,'Maior que zero para desconto informado');
+        const raw=at(b+1,endValue);
+        if(NUM.test(raw)) {
+          const value=BigInt(raw);
+          record(value>0n,'Valor do desconto',b+1,endValue,'Maior que zero para desconto informado');
+          // Notas 18 e 23: descontos de datas alternativas não são cumulativos.
+          if(t?.nominal!=null&&value>0n) {
+            const percentage=c==='2', daily=c==='3'||c==='4';
+            const net=percentage?value*t.nominal:value*PERCENT_SCALE;
+            const nominal=t.nominal*PERCENT_SCALE;
+            const below=net<nominal;
+            record(below,'Desconto menor que o nominal (Nota 18)',b+1,endValue,
+              percentage?'Percentual abaixo de 100% sobre nominal positivo':`Valor ${daily?'por dia ':''}inferior ao nominal do boleto`);
+            const sumBelow=net+(t.abatement??0n)*PERCENT_SCALE<nominal;
+            if(t.abatement>0n)
+              record(sumBelow,'Desconto mais abatimento (Nota 18)',b+1,endValue,'Este desconto somado ao abatimento deve ser inferior ao nominal');
+            if(daily&&sumBelow)
+              coverage('Total do desconto por antecipação',b+1,endValue,'Conferir desconto acumulado e abatimento na data do pagamento','A quantia depende dos dias de antecipação');
+          } else if(value>0n&&t?.mov==='10') {
+            coverage('Desconto versus valor nominal (Nota 18)',b+1,endValue,'Conferir contra o nominal do boleto já registrado','Nominal não informado na instrução');
+          }
+        }
       }
     }
     if(!lines.length) record(false,'Arquivo vazio',null,null,'Header, lote e trailer de cobrança','Nenhum registro','ERRO',1);
@@ -4289,7 +4316,7 @@ const CN240 = (() => {
         case '1': {
           if(batch){record(false,'Lote anterior sem trailer',8,8,'Trailer do lote anterior',batch.id);closeTitle();}
           lots++; eq(4,7,z(lots,4),'Sequência do lote');
-          batch={id:at(4,7),row,details:0,titles:0,title:null,globalS:false,transmission:at(54,68)};
+          batch={id:at(4,7),row,details:0,titles:0,title:null,globalS:false,transmission:at(54,68),day:date(at(192,199))?dateKey(at(192,199)):''};
           set(9,9,mode?[mode]:['R','T'],'Operação do lote','R = remessa / T = retorno, conforme header do arquivo');
           eq(10,11,'01','Serviço de cobrança'); fields(HL);doc(18,19,33,'empresa');compareCompany(18,19,74);
           const op=mode||at(9,9);
@@ -4309,6 +4336,8 @@ const CN240 = (() => {
           if(!allowed.includes(seg)){set(14,14,allowed,'Segmento para este tipo de arquivo');break;}
           if(mode==='R') set(16,17,REM_MOV,'Movimento de remessa','Código da Nota 14 do Santander');
           if(mode==='T') set(16,17,RET_MOV,'Ocorrência de retorno','Código da Nota 40 do Santander');
+          if(mode==='R'&&['Q','R','S'].includes(seg))
+            record(mov==='01'&&(!batch.title||batch.title.mov==='01'),`Segmento ${seg} em instrução/alteração`,14,14,'Q, R e S somente na entrada (movimento 01)');
           const globalS=seg==='S'&&at(18,18)==='1'&&at(21,21)==='2';
           if(seg==='P'||seg==='T'){
             closeTitle(); batch.title={seg,mov,row,pair:false,extra:false,r:false,s2:false,sLines:new Set(),y:new Set(),discounts:new Set()};
@@ -4331,17 +4360,36 @@ const CN240 = (() => {
           const t=batch.title;
           if(seg==='P') {
             fields(P);eq(225,225,'0','Reserva numérica fixa');eq(228,229,'00','Moeda: real');
-            if(t){t.due=at(78,85);t.emission=at(110,117);t.species=at(107,108);t.wallet=at(58,58);t.registration=at(59,59);}
+            if(t){
+              t.due=at(78,85);t.emission=at(110,117);t.species=at(107,108);t.wallet=at(58,58);t.registration=at(59,59);
+              const nominal=at(86,100),abatement=at(181,195);
+              if(NUM.test(nominal)&&(mov==='01'||BigInt(nominal)>0n))t.nominal=BigInt(nominal);
+              if(NUM.test(abatement))t.abatement=BigInt(abatement);
+            }
+            if(t?.abatement>0n) {
+              if(t.nominal!=null) record(t.abatement<t.nominal,'Abatimento menor que o nominal (Nota 18)',181,195,'Valor inferior ao nominal do boleto');
+              else if(mov==='04')coverage('Abatimento versus valor nominal (Nota 18)',181,195,'Conferir contra o nominal do boleto já registrado','Nominal não informado na instrução');
+            }
             discount(142,143,150,165,t);
             set(58,58,mov==='01'?WALLET_R:WALLET_R.concat(' ','0'),'Tipo de cobrança (Nota 5)');
             if(at(58,58)==='7') coverage('Carteira 7 descontinuada',58,58,'Conferir o tratamento com o banco','Carteira histórica de FIDC');
             if(mov==='01') {
               set(59,59,['1','2','3'],'Forma de cadastramento');set(60,60,['1','2'],'Tipo de documento');eq(109,109,'N','Aceite');
+              if(t.wallet==='B'||t.registration==='3')
+                set(58,59,STOCK_PAIRS,'Tipo de cobrança e cadastramento de estoque (Nota 45)','B/1, B/3 ou 5/3, conforme o modelo do boleto');
               fields([[63,77,'t','Seu número na entrada'],[78,85,'d','Vencimento na entrada'],[110,117,'d','Emissão na entrada']]);
               set(107,108,'02 04 12 13 17 20 31 32 33 97 98'.split(' '),'Espécie do boleto (manual de referência)');
+              if(t.nominal===0n) set(107,108,['31','32'],'Espécie com valor nominal zero (Nota 18)','31 (Cartão de Crédito) ou 32 (Boleto de Proposta)');
               set(118,118,['1','2','3','4','5','6'],'Código de juros');set(221,221,['0','1','2','3','9'],'Código de protesto');set(224,224,['1','2','3'],'Código de baixa');
               const start=at(110,117),end=at(78,85);
               if(date(start)&&date(end)) record(dateKey(end)>dateKey(start),'Vencimento após a emissão',78,85,'Data posterior à emissão');
+              // A aceitação no banco não consta no arquivo; a data de gravação do lote serve de referência local.
+              const entryDay=batch.day||header?.day||(date(start)?dateKey(start):'');
+              if(entryDay&&date(end)) {
+                const limit=plusTenYears(entryDay);
+                record(dateKey(end).padStart(9,'0')<=limit,'Prazo máximo de vencimento (Nota 17)',78,85,
+                  `Até ${limit.slice(-2)}/${limit.slice(-4,-2)}/${Number(limit.slice(0,-4))} (10 anos após a data de gravação da remessa)`);
+              }
               const juros=at(118,118);
               if(date(end)&&['1','2','4'].includes(juros)) eq(119,126,end,'Data dos juros igual ao vencimento');
               if(date(end)&&['5','6'].includes(juros)) record(date(at(119,126))&&dateKey(at(119,126))>dateKey(end),'Data após o vencimento para tolerância de juros',119,126,'Data válida posterior ao vencimento');
@@ -4349,7 +4397,8 @@ const CN240 = (() => {
               const nn=at(45,57);
               if(NUM.test(nn)&&nn!=='0'.repeat(13)&&at(166,180)==='0'.repeat(15)){
                 const acc=Array.from(nn.slice(0,12),(c,j)=>+c*(2+(11-j)%8)).reduce((a,b)=>a+b,0);
-                record((11-acc%11)%10===+nn[12],'DV do Nosso Número',45,57,'DV módulo 11 conforme Nota 15');
+                const remainder=acc%11,dv=remainder<2?0:11-remainder;
+                record(dv===+nn[12],'DV do Nosso Número',45,57,`DV ${dv} (módulo 11 conforme Nota 15)`);
               }
             }
           } else if(seg==='Q') {
@@ -4358,6 +4407,8 @@ const CN240 = (() => {
             if(final){ fields([[170,209,'t','Nome do beneficiário final']]); if(t)t.final={type:at(154,154),doc:final,name:at(170,209).trim()}; }
             else if(at(154,154)==='0') fields([[170,209,'b','Nome do beneficiário final não informado']]);
             const same=(a,b)=>a&&b&&(a.length===14&&b.length===14?a.slice(0,8)===b.slice(0,8):a===b);
+            if(mov==='01'&&final&&header?.id)
+              record(!same(final,header.id),'Beneficiário final distinto do original (Nota 30)',155,169,'CPF ou raiz do CNPJ diferente do beneficiário original (E3/E6)');
             if(mov==='01'&&t?.species&&t.species!=='33'&&payer){
               record(!same(payer,header?.id),'Pagador distinto do beneficiário original',19,33,'CPF ou raiz do CNPJ diferente do beneficiário original');
               if(final) record(!same(payer,final),'Pagador distinto do beneficiário final',19,33,'CPF ou raiz do CNPJ diferente do beneficiário final');
@@ -4413,7 +4464,12 @@ const CN240 = (() => {
             } else if(y==='54'||y==='55'||y==='56'){
               fields({54:Y54,55:Y55,56:Y56}[y]);
               if(y!=='55')set(20,21,['01','02'],'Tipo de ativo');
-              if(y==='54')set(22,23,['01','02'],'Tipo de vinculação');
+              if(y==='54'){
+                set(22,23,['01','02'],'Tipo de vinculação');
+                set(70,71,['01','02'],'Tipo de duplicata (Nota 58)','01 (Duplicata Mercantil) ou 02 (Duplicata de Serviço)');
+                if(at(22,23)==='02')fields([[72,131,'t','Número da fatura na escrituração (Nota 59)']]);
+                set(155,156,['01','02','03','04','05','06','07'],'Tipo de documento fiscal (Nota 63)');
+              }
               if(y==='55'&&NUM.test(at(171,181)))record(docDV(at(171,181)),'CPF do responsável',171,181,'CPF com dígitos verificadores válidos');
               coverage('Regras de negócio de duplicata',20,240,'Conferência com o banco/escrituradora','Posições e formatos conferidos; elegibilidade e vínculos externos não testados');
             }
