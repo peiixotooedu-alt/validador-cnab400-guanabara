@@ -402,7 +402,8 @@
   #printOptionsModal.hidden { display:none !important; }
   .print-modal-box {
     background:var(--card); border:1px solid var(--border2);
-    border-radius:16px; padding:36px 44px; width:480px; max-width:95vw;
+    border-radius:16px; padding:clamp(16px,4vw,36px); width:480px; max-width:calc(100% - 24px);
+    max-height:calc(100% - 24px); max-height:calc(100dvh - 24px); overflow-y:auto;
     box-shadow:0 20px 60px rgba(0,0,0,.45);
   }
   .print-modal-title { font-size:17px; font-weight:700; color:var(--accent); margin-bottom:6px; }
@@ -410,6 +411,15 @@
   .print-option-row  { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
   .print-option      { display:flex; align-items:flex-start; gap:10px; background:#fff; border:1px solid var(--border2); border-radius:8px; padding:12px 14px; cursor:pointer; transition:border-color .15s; }
   .print-option:hover { border-color:var(--accent2); }
+  .print-option:has(:checked) { border-color:var(--accent); background:#fdf4f4; }
+  .print-option:has(:disabled) { opacity:.55; cursor:not-allowed; }
+  .print-option-count { font-weight:normal; color:var(--muted); }
+  .print-browser-note { color:var(--muted); font-size:11px; margin:0 0 14px; }
+  .print-report-rows { display:none; }
+  @media print {
+    .report-screen-rows { display:none !important; }
+    .print-report-rows { display:table-row-group !important; }
+  }
   .print-option input[type=radio] { margin-top:2px; accent-color:var(--accent); }
   .print-option-label { font-size:13px; font-weight:600; color:var(--text); }
   .print-option-desc  { font-size:11px; color:var(--muted); margin-top:2px; }
@@ -790,12 +800,19 @@ body:not(.cn240-mode) .only240 { display:none !important; }
   .cn240-report #cn240PageNumbers { flex-wrap:wrap; justify-content:center; }
 }
 @media print {
-  @page cn240Report { size:A4 portrait; margin:10mm 10mm 15mm;
-    @bottom-center { content:"Banco Guanabara S.A. · Relatório de Validação CNAB 240 · Uso interno e confidencial (LGPD) · Página " counter(page) " de " counter(pages); font:7pt Arial,sans-serif; color:#777; }
+  @page cnabValidationReport {
+    size:A4 portrait; margin:10mm 10mm 15mm;
+    /* Reserve the margin boxes without browser URL, date, title or counters. */
+    @top-left { content:""; }
+    @top-center { content:""; }
+    @top-right { content:""; }
+    @bottom-left { content:""; }
+    @bottom-center { content:""; }
+    @bottom-right { content:""; }
   }
+  #tab-entrada, #tab-instrucao, .cn240-mode .cn240 { page:cnabValidationReport; }
   .cnab-format-bar,.cn240 .cn240-config,#cn240Instruction,.cn240-error-draft { display:none !important; }
   .cn240.container { padding-top:0; }
-  .cn240-mode .cn240 { page:cn240Report; }
   .cn240 > .card { display:none !important; }
   .cn240 .cn240-outcome { display:block !important; padding-top:8pt !important; }
   #cn240PrintMeta { display:flex !important; gap:3pt 14pt; margin-bottom:8pt; }
@@ -884,21 +901,21 @@ body:not(.cn240-mode) .only240 { display:none !important; }
       <label class="print-option">
         <input type="radio" name="printScope" value="all" checked>
         <div>
-          <div class="print-option-label">📋 Todos os registros</div>
-          <div class="print-option-desc">Imprime todos os campos validados — OK e Erros</div>
+          <div class="print-option-label">📋 Todos os registros <span class="print-option-count" data-print-count="all"></span></div>
+          <div class="print-option-desc">Imprime todas as linhas do relatório</div>
         </div>
       </label>
       <label class="print-option">
         <input type="radio" name="printScope" value="errors">
         <div>
-          <div class="print-option-label">✗ Somente Erros</div>
+          <div class="print-option-label">✗ Somente Erros <span class="print-option-count" data-print-count="errors"></span></div>
           <div class="print-option-desc">Imprime apenas os campos com divergências encontradas</div>
         </div>
       </label>
       <label class="print-option">
         <input type="radio" name="printScope" value="ok">
         <div>
-          <div class="print-option-label">✓ Somente registros OK</div>
+          <div class="print-option-label">✓ Somente registros OK <span class="print-option-count" data-print-count="ok"></span></div>
           <div class="print-option-desc">Imprime apenas os campos validados com sucesso</div>
         </div>
       </label>
@@ -906,8 +923,9 @@ body:not(.cn240-mode) .only240 { display:none !important; }
     <div id="printNoData" style="display:none;background:rgba(192,57,43,.07);border:1px solid rgba(192,57,43,.25);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--danger);margin-bottom:16px;">
       ⚠ Nenhum dado para imprimir. Execute uma validação primeiro.
     </div>
+    <p class="print-browser-note">Se o navegador ainda mostrar URL, data ou número de página, desmarque "Cabeçalhos e rodapés" nas opções de impressão.</p>
     <div class="print-modal-actions">
-      <button class="btn btn-primary" onclick="executarImpressao()" id="btnConfirmarImpressao">🖨️ Imprimir</button>
+      <button type="button" class="btn btn-primary" onclick="executarImpressao()" id="btnConfirmarImpressao">🖨️ Imprimir</button>
       <button class="btn btn-outline" onclick="document.getElementById('printOptionsModal').classList.add('hidden')">Cancelar</button>
     </div>
   </div>
@@ -1051,7 +1069,8 @@ body:not(.cn240-mode) .only240 { display:none !important; }
               <th scope="col">Valor Esperado</th><th scope="col">Valor Encontrado</th>
               <th scope="col"><button type="button" data-sort="status">Status <span class="sort-ico" aria-hidden="true">↕</span></button></th>
             </tr></thead>
-            <tbody id="cn240Rows"></tbody>
+            <tbody class="report-screen-rows" id="cn240Rows"></tbody>
+          <tbody class="print-report-rows" id="cn240RowsPrint"></tbody>
           </table>
           <div class="pagination" id="cn240Pages">
             <span id="cn240PageLabel" role="status"></span>
@@ -1255,7 +1274,8 @@ body:not(.cn240-mode) .only240 { display:none !important; }
               <th onclick="R_sortBy('status')">Status <span class="sort-ico">↕</span></th>
             </tr>
           </thead>
-          <tbody id="r_tableBody"></tbody>
+          <tbody class="report-screen-rows" id="r_tableBody"></tbody>
+          <tbody class="print-report-rows" id="r_tableBodyPrint"></tbody>
         </table>
         <div class="pagination" id="r_pagination"></div>
       </div>
@@ -1437,7 +1457,8 @@ body:not(.cn240-mode) .only240 { display:none !important; }
               <th onclick="I_sortBy('status')">Status <span class="sort-ico">↕</span></th>
             </tr>
           </thead>
-          <tbody id="i_tableBody"></tbody>
+          <tbody class="report-screen-rows" id="i_tableBody"></tbody>
+          <tbody class="print-report-rows" id="i_tableBodyPrint"></tbody>
         </table>
         <div class="pagination" id="i_pagination"></div>
       </div>
@@ -2963,66 +2984,69 @@ function exportLog(fecharApos) {
 // ══════════════════════════════════════════════
 // IMPRESSÃO A4
 // ══════════════════════════════════════════════
-var _printAba = 'R'; // 'R' = Entrada, 'I' = Instrução
+var _printAba = 'R'; // R = Entrada, I = Instrução, 240 = CNAB 240
+var _print400Request = null;
 
+function printFilterScope(filter) { return filter === 'error' || filter === 'errors' ? 'errors' : filter === 'ok' ? 'ok' : 'all'; }
+function printScopeLabel(scope) { return {all:'Todos os registros', errors:'Somente Erros', ok:'Somente OK'}[scope]; }
+function report400Rows(dados, scope) {
+  return scope === 'all' ? dados : dados.filter(function(x){ return scope === 'ok' ? x.status : !x.status; });
+}
+function openReportPrintOptions(nome, fields, counts, currentFilter) {
+  var radios = document.querySelectorAll('input[name="printScope"]');
+  var scope = printFilterScope(currentFilter);
+  radios.forEach(function(radio) {
+    var count = counts[radio.value];
+    radio.disabled = !count;
+    radio.checked = radio.value === scope;
+    document.querySelector('[data-print-count="' + radio.value + '"]').textContent = '(' + count.toLocaleString('pt-BR') + ')';
+  });
+  document.getElementById('printNoData').style.display = counts.all ? 'none' : 'block';
+  document.getElementById('printOptionRow').style.display = counts.all ? 'flex' : 'none';
+  document.getElementById('btnConfirmarImpressao').disabled = !counts[scope];
+  document.getElementById('printModalSub').textContent = counts.all
+    ? 'Arquivo: ' + nome + ' · ' + fields + ' campos validados. Escolha quais linhas vão para o A4, sem o limite da paginação.'
+    : 'Não há linhas para imprimir.';
+  document.getElementById('printOptionsModal').classList.remove('hidden');
+}
+document.getElementById('printOptionRow').addEventListener('change', function(e) {
+  if (e.target.name === 'printScope') document.getElementById('btnConfirmarImpressao').disabled = e.target.disabled;
+});
+function selectedPrintScope() {
+  return document.querySelector('input[name="printScope"]:checked').value;
+}
 function abrirModalImpressao(aba) {
   _printAba = aba;
   if (aba === '240') return window.cn240ReportPrint.open();
-  var dados = aba === 'R' ? R_allValidations : I_allValidations;
-  var noData = document.getElementById('printNoData');
-  var btnConfirm = document.getElementById('btnConfirmarImpressao');
-  var optRow = document.getElementById('printOptionRow');
-
-  if (!dados || dados.length === 0) {
-    noData.style.display = 'block';
-    optRow.style.display = 'none';
-    btnConfirm.disabled = true;
-    btnConfirm.style.opacity = '0.4';
-  } else {
-    noData.style.display = 'none';
-    optRow.style.display = 'flex';
-    btnConfirm.disabled = false;
-    btnConfirm.style.opacity = '1';
-    var erros = dados.filter(function(x){ return !x.status; }).length;
-    var nomeArquivo = (aba === 'R' ? (window._currentFile ? window._currentFile.name : '?') : (window._currentFileI ? window._currentFileI.name : '?'));
-    document.getElementById('printModalSub').textContent =
-      'Arquivo: ' + nomeArquivo + ' · ' + dados.length + ' campos validados · ' + erros + ' erro(s) encontrado(s).';
-  }
-
-  // Se há erros, o padrão é imprimir só os erros (relatório curto e objetivo)
-  var radios = document.querySelectorAll('input[name="printScope"]');
-  radios[(typeof erros !== 'undefined' && erros > 0) ? 1 : 0].checked = true;
-
-  document.getElementById('printOptionsModal').classList.remove('hidden');
-  addLog('Modal impressão aberto', 'Aba ' + (aba === 'R' ? 'Entrada' : 'Instrução'));
+  var remessa = aba === 'R';
+  var dados = remessa ? R_allValidations : I_allValidations;
+  var file = remessa ? window._currentFile : window._currentFileI;
+  var erros = report400Rows(dados, 'errors').length;
+  openReportPrintOptions(file ? file.name : 'N/A', dados.length,
+    {all:dados.length, errors:erros, ok:dados.length-erros}, remessa ? R_currentFilter : I_currentFilter);
+  addLog('Modal impressão aberto', 'Aba ' + (remessa ? 'Entrada' : 'Instrução'));
 }
-
 function executarImpressao() {
   var aba = _printAba;
   if (aba === '240') return window.cn240ReportPrint.run();
+  var scope = selectedPrintScope();
+  var count = prepareReport400Print(aba, scope);
+  if (!count) { showToast('Nenhuma linha neste escopo.', 'warn'); return; }
+  _print400Request = {aba:aba, scope:scope};
+  document.getElementById('printOptionsModal').classList.add('hidden');
+  addLog('Impressão A4', 'Aba ' + (aba === 'R' ? 'Entrada' : 'Instrução') + ' | Escopo: ' + printScopeLabel(scope) + ' | ' + count + ' registros');
+  window.print();
+}
+function prepareReport400Print(aba, scope) {
   var dados = aba === 'R' ? R_allValidations : I_allValidations;
-  if (!dados || dados.length === 0) { showToast('Nenhum dado para imprimir', 'error'); return; }
-
-  // Determina escopo
-  var scope = 'all';
-  var radios = document.querySelectorAll('input[name="printScope"]');
-  for (var i = 0; i < radios.length; i++) { if (radios[i].checked) { scope = radios[i].value; break; } }
-
-  var dadosParaImprimir;
-  if (scope === 'errors') {
-    dadosParaImprimir = dados.filter(function(x){ return !x.status; });
-    if (!dadosParaImprimir.length) { showToast('Nenhum erro encontrado para imprimir!', 'warn'); return; }
-  } else if (scope === 'ok') {
-    dadosParaImprimir = dados.filter(function(x){ return x.status; });
-    if (!dadosParaImprimir.length) { showToast('Nenhum registro OK encontrado!', 'warn'); return; }
-  } else {
-    dadosParaImprimir = dados;
-  }
+  var dadosParaImprimir = report400Rows(dados, scope);
+  var tbody = document.getElementById(aba === 'R' ? 'r_tableBodyPrint' : 'i_tableBodyPrint');
+  if (!dados.length) { tbody.replaceChildren(); return 0; }
 
   var nomeArquivo = aba === 'R' ? (window._currentFile ? window._currentFile.name : 'N/A') : (window._currentFileI ? window._currentFileI.name : 'N/A');
   var errosTotais = dados.filter(function(x){ return !x.status; }).length;
   var okTotais    = dados.filter(function(x){ return x.status; }).length;
-  var scopeLabel  = scope === 'all' ? 'Todos os registros' : scope === 'errors' ? 'Somente Erros' : 'Somente OK';
+  var scopeLabel = printScopeLabel(scope);
 
   // Atualiza cabeçalho de impressão
   var metaId  = aba === 'R' ? 'r_printMeta' : 'i_printMeta';
@@ -3049,9 +3073,7 @@ function executarImpressao() {
     '<span class="wide"><strong>Resultado:</strong> ' + resultadoHTML + ' · Campos validados: ' + dados.length + ' · OK: ' + okTotais + ' · Erros: ' + errosTotais + '</span>' +
     (pm.length ? '<span class="wide"><strong>Parâmetros utilizados:</strong> ' + escH(pm.join(' · ')) + '</span>' : '');
 
-  // Injeta todos os dados na tabela para impressão (ignora paginação)
-  var tbodyId = aba === 'R' ? 'r_tableBody' : 'i_tableBody';
-  var tbody = document.getElementById(tbodyId);
+  // Uma tabela separada mantém o filtro e a paginação da tela intactos.
   var htmlCompleto = '';
   for (var j = 0; j < dadosParaImprimir.length; j++) {
     var x = dadosParaImprimir[j];
@@ -3065,24 +3087,18 @@ function executarImpressao() {
       '<td>' + (x.status ? '<span class="status-ok">✓ OK</span>' : '<span class="status-error">✗ ERRO</span>') + '</td>' +
       '</tr>';
   }
-  var _backupHTML = tbody.innerHTML;
   tbody.innerHTML = htmlCompleto;
-
-  // Fecha modal antes de imprimir
-  document.getElementById('printOptionsModal').classList.add('hidden');
-
-  addLog('Impressão A4', 'Aba ' + (aba === 'R' ? 'Entrada' : 'Instrução') + ' | Escopo: ' + scopeLabel + ' | ' + dadosParaImprimir.length + ' registros');
-
-  setTimeout(function() {
-    window.print();
-    // Restaura tabela com paginação após impressão
-    setTimeout(function() {
-      tbody.innerHTML = _backupHTML;
-      if (aba === 'R') R_renderTable(); else I_renderTable();
-      showToast('Impressão enviada!', 'success');
-    }, 500);
-  }, 150);
+  return dadosParaImprimir.length;
 }
+window.addEventListener('beforeprint', function() {
+  if (document.body.classList.contains('cn240-mode')) return;
+  var active = document.querySelector('#tab-entrada.active, #tab-instrucao.active');
+  if (!active) return;
+  var aba = active.id === 'tab-entrada' ? 'R' : 'I';
+  var scope = _print400Request?.aba === aba ? _print400Request.scope : printFilterScope(aba === 'R' ? R_currentFilter : I_currentFilter);
+  prepareReport400Print(aba, scope);
+});
+window.addEventListener('afterprint', function() { _print400Request = null; });
 
 // ══════════════════════════════════════════════
 // MODAL FECHAR
@@ -4465,7 +4481,7 @@ const CN240 = (() => {
   const sortButtons=[...$('cn240Table').querySelectorAll('[data-sort]')];
   const collator=new Intl.Collator('pt-BR');
   const sortStatus={'ERRO':0,'NÃO CONFERIDO':1,'OK':2};
-  let file=null, last=null, page=0, generation=0, filter='all', filtered=[], sortKey='', ascending=true, printScope='all';
+  let file=null, last=null, page=0, generation=0, filter='all', filtered=[], sortKey='', ascending=true, printScope=null;
   $('cn240PrintLogo').src=document.querySelector('#tab-entrada .print-cabecalho img').src;
   const cn240Tabs=[...document.querySelectorAll('[data-cn240-tab]')];
   const cn240TabLabels={entrada:'Entrada',instrucao:'Instrução',log:'Log de Auditoria'};
@@ -4601,7 +4617,7 @@ const CN240 = (() => {
       }
       fragment.append(tr);
     }
-    $('cn240Rows').replaceChildren(fragment);
+    $(scope?'cn240RowsPrint':'cn240Rows').replaceChildren(fragment);
     if(scope) return;
     $('cn240PageLabel').textContent=`${all.length?start+1:0}–${Math.min(start+pageSize,all.length)} de ${all.length}`;
     const numberButtons=document.createDocumentFragment();
@@ -4742,7 +4758,7 @@ const CN240 = (() => {
   $('cn240ExportErrors').addEventListener('click',()=>exportCSV('errors'));
   $('cn240Print').addEventListener('click',()=>{ if(last) abrirModalImpressao('240'); });
   function printMeta(scope,count) {
-    const label={all:'Todos os registros',errors:'Somente Erros',ok:'Somente OK'}[scope];
+    const label=printScopeLabel(scope);
     const fields=[['Arquivo',last.name],['Tipo de arquivo',$('cn240Kind').textContent],['Gerado em',new Date().toLocaleString('pt-BR')],
       ['Operador',operadorNome],['Escopo',`${label} (${count} de ${last.rows.length} checagens)`],['Resultado',$('cn240Status').textContent]];
     $('cn240PrintMeta').replaceChildren(...fields.map(([key,value])=>{
@@ -4755,32 +4771,30 @@ const CN240 = (() => {
   window.cn240ReportPrint={
     open() {
       if(!last) return;
-      $('printNoData').style.display='none';
-      $('printOptionRow').style.display='flex';
-      $('btnConfirmarImpressao').disabled=false;
-      $('btnConfirmarImpressao').style.opacity='1';
-      $('printModalSub').textContent=`Arquivo: ${last.name} · ${last.matches+last.errors} campos validados · ${last.errors} erro(s) encontrado(s)${last.partial?` · ${last.partial} aviso(s) de cobertura`:''}.`;
-      document.querySelector('input[name="printScope"][value="all"]').checked=true;
-      $('printOptionsModal').classList.remove('hidden');
+      openReportPrintOptions(last.name,last.matches+last.errors,{all:last.rows.length,errors:last.errors,ok:last.matches},filter);
       addLog('Modal impressão aberto','Validação CNAB 240');
     },
     run() {
       if(!last) return;
-      const scope=document.querySelector('input[name="printScope"]:checked').value;
+      const scope=selectedPrintScope();
       const count=rowsFor(scope).length;
       if(!count) { showToast(scope==='errors'?'Nenhum erro encontrado para imprimir!':'Nenhum registro OK encontrado!', 'warn'); return; }
       $('printOptionsModal').classList.add('hidden');
       addLog('Impressão A4',`Validação CNAB 240 | ${scope} | ${count} registros`);
       printScope=scope;
-      setTimeout(()=>{try { window.print(); } finally {printScope='all'; showRows();}},150);
+      prepare240Print(scope);
+      window.print();
     }
   };
+  function prepare240Print(scope) {
+    printMeta(scope,rowsFor(scope).length);
+    showRows(scope);
+  }
   window.addEventListener('beforeprint',()=>{
     if(!last || !$('cn240Instruction').hidden || $('cn240Panel').hidden || !document.body.classList.contains('cn240-mode')) return;
-    printMeta(printScope,rowsFor(printScope).length);
-    showRows(printScope);
+    prepare240Print(printScope || printFilterScope(filter));
   });
-  window.addEventListener('afterprint',()=>{if(last && document.body.classList.contains('cn240-mode')) showRows();});
+  window.addEventListener('afterprint',()=>{printScope=null;});
 })();
 </script>
 </body>
