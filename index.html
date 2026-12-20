@@ -4407,7 +4407,7 @@ const CN240 = (() => {
             if(final){ fields([[170,209,'t','Nome do beneficiário final']]); if(t)t.final={type:at(154,154),doc:final,name:at(170,209).trim()}; }
             else if(at(154,154)==='0') fields([[170,209,'b','Nome do beneficiário final não informado']]);
             const same=(a,b)=>a&&b&&(a.length===14&&b.length===14?a.slice(0,8)===b.slice(0,8):a===b);
-            if(mov==='01'&&final&&header?.id)
+            if(mov==='01'&&t?.species!=='33'&&final&&header?.id)
               record(!same(final,header.id),'Beneficiário final distinto do original (Nota 30)',155,169,'CPF ou raiz do CNPJ diferente do beneficiário original (E3/E6)');
             if(mov==='01'&&t?.species&&t.species!=='33'&&payer){
               record(!same(payer,header?.id),'Pagador distinto do beneficiário original',19,33,'CPF ou raiz do CNPJ diferente do beneficiário original');
@@ -4466,9 +4466,13 @@ const CN240 = (() => {
               if(y!=='55')set(20,21,['01','02'],'Tipo de ativo');
               if(y==='54'){
                 set(22,23,['01','02'],'Tipo de vinculação');
-                set(70,71,['01','02'],'Tipo de duplicata (Nota 58)','01 (Duplicata Mercantil) ou 02 (Duplicata de Serviço)');
-                if(at(22,23)==='02')fields([[72,131,'t','Número da fatura na escrituração (Nota 59)']]);
-                set(155,156,['01','02','03','04','05','06','07'],'Tipo de documento fiscal (Nota 63)');
+                const escrituracao=at(22,23)==='02';
+                if(escrituracao||at(70,71).trim())
+                  set(70,71,['01','02'],'Tipo de duplicata (Nota 58)','01 (Duplicata Mercantil) ou 02 (Duplicata de Serviço)');
+                if(escrituracao)fields([[72,131,'t','Número da fatura na escrituração (Nota 59)']]);
+                // Nota 63 define os códigos; o documento fiscal pode ser incluído depois pelo movimento 67.
+                if(at(155,156).trim())
+                  set(155,156,['01','02','03','04','05','06','07'],'Tipo de documento fiscal (Nota 63)');
               }
               if(y==='55'&&NUM.test(at(171,181)))record(docDV(at(171,181)),'CPF do responsável',171,181,'CPF com dígitos verificadores válidos');
               coverage('Regras de negócio de duplicata',20,240,'Conferência com o banco/escrituradora','Posições e formatos conferidos; elegibilidade e vínculos externos não testados');
