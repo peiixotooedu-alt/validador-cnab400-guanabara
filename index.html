@@ -739,6 +739,18 @@
 .cn240-source { color:var(--muted); margin:0 0 14px; font-size:13px; }
 .cn240-source a { font-weight:600; color:var(--accent); }
 .cn240-notice { margin:0 0 16px; line-height:1.55; background:#fff5df; border-left:4px solid #b7770d; border-radius:5px; padding:10px 13px; color:#442c08; font-size:13px; }
+.cn240-params { margin:16px 0; padding:14px; border:1px solid var(--border2); border-radius:8px; }
+.cn240-params-heading { display:flex; justify-content:space-between; align-items:center; gap:8px 12px; flex-wrap:wrap; }
+.cn240-params-heading h4 { margin:0; font-size:15px; color:var(--accent); }
+.cn240-params-desc { margin:8px 0 0; }
+.cn240-params-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.cn240-params-grid .cn240-wide { grid-column:span 2; }
+.cn240-params-grid .field { min-width:0; }
+.cn240-params-grid select { background:#fff; border:1px solid var(--border2); border-radius:7px; padding:8px 11px; color:var(--text); font:13px var(--mono); width:100%; }
+.cn240-params-grid select:focus-visible { outline:2px solid var(--accent2); outline-offset:1px; }
+@media screen and (max-width:640px) {
+  .cn240-params-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 .cn240 .cn240-drop { padding:20px 12px; }
 .cn240-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; }
 .cn240-actions input { font:inherit; font-size:13px; max-width:100%; }
@@ -944,13 +956,32 @@
       <p class="cn240-intro">Remessa (.REM) ou retorno (.RET) de cobrança · Banco Guanabara (612).</p>
       <p class="cn240-source"><a href="https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20padrao%20CNAB240%20V%2011_0%20-%202026_09_11.pdf" target="_blank" rel="noopener noreferrer">Padrão FEBRABAN v11.0</a> · seções 2.2 e 3.2.2</p>
       <aside class="cn240-notice"><strong>Validação de layout, não homologação.</strong> Não foi localizado um manual público de cobrança CNAB 240 do Guanabara. Confirme com o banco se o seu convênio aceita este formato e quais regras específicas se aplicam. O código 033 não substitui o 612 nos registros do arquivo.</aside>
+      <form id="cn240Params" class="cn240-params" autocomplete="off" aria-labelledby="cn240ParamsTitle">
+        <div class="cn240-params-heading">
+          <h4 id="cn240ParamsTitle">Parâmetros de validação</h4>
+          <button class="btn btn-outline btn-sm" type="reset" id="cn240ParamsClear">Limpar parâmetros</button>
+        </div>
+        <p class="field-hint cn240-params-desc">Preencha os dados esperados do cedente. Campos vazios não são comparados; o layout continua sendo validado.</p>
+        <div class="cn240-params-grid">
+          <div class="field cn240-wide"><label for="cn240Company">Razão social / nome</label><input id="cn240Company" name="company" placeholder="Ex.: EMPRESA LTDA" maxlength="30" spellcheck="false"><span class="field-hint">Até 30 caracteres · headers do arquivo e do lote</span></div>
+          <div class="field cn240-wide"><label for="cn240Doc">CNPJ ou CPF</label><input id="cn240Doc" name="doc" placeholder="Com ou sem pontuação" maxlength="18" spellcheck="false" autocapitalize="characters"><span class="field-hint">Aceita CNPJ alfanumérico · headers do arquivo e do lote</span></div>
+          <div class="field cn240-wide"><label for="cn240Agreement">Código do convênio</label><input id="cn240Agreement" name="agreement" placeholder="Como informado pelo banco" maxlength="20" spellcheck="false"><span class="field-hint">Até 20 caracteres · headers do arquivo e do lote</span></div>
+          <div class="field cn240-wide"><label for="cn240Wallet">Carteira (código FEBRABAN)</label><select id="cn240Wallet" name="wallet"><option value="">Não conferir carteira</option><option value="1">1 · Simples</option><option value="2">2 · Vinculada</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Vendor</option><option value="6">6 · Cessão</option></select><span class="field-hint">Segmento P (remessa) / T (retorno)</span></div>
+          <div class="field"><label for="cn240Agency">Agência</label><input id="cn240Agency" name="agency" placeholder="Até 5 dígitos" maxlength="5" inputmode="numeric" pattern="[0-9]{1,5}"></div>
+          <div class="field"><label for="cn240AgencyDV">DV da agência</label><input id="cn240AgencyDV" name="agencyDV" maxlength="1" autocapitalize="characters" pattern="[A-Za-z0-9]"></div>
+          <div class="field"><label for="cn240Account">Conta</label><input id="cn240Account" name="account" placeholder="Até 12 dígitos" maxlength="12" inputmode="numeric" pattern="[0-9]{1,12}"></div>
+          <div class="field"><label for="cn240AccountDV">DV da conta</label><input id="cn240AccountDV" name="accountDV" maxlength="1" autocapitalize="characters" pattern="[A-Za-z0-9]"></div>
+          <div class="field cn240-wide"><label for="cn240CombinedDV">DV conjunto da agência/conta</label><input id="cn240CombinedDV" name="combinedDV" maxlength="1" autocapitalize="characters" pattern="[A-Za-z0-9]" placeholder="Só se o banco informar"></div>
+        </div>
+        <p class="field-hint cn240-params-desc">Agência, conta e DVs: headers e segmentos P/T. Zeros à esquerda são completados para agência e conta.</p>
+      </form>
       <div class="drop-zone cn240-drop" id="cn240Drop">
         <div class="drop-title">Arraste ou escolha o arquivo</div>
         <div class="drop-sub">.REM, .RET ou .TXT · até 10 MB · conferência no navegador</div>
         <div class="cn240-actions">
           <input type="file" id="cn240File" accept=".rem,.ret,.txt" hidden>
           <button type="button" id="cn240Select" class="btn btn-outline" aria-controls="cn240File">Selecionar arquivo</button>
-          <button type="button" id="cn240Run" class="btn btn-primary" disabled>Validar CNAB 240</button>
+          <button type="submit" form="cn240Params" id="cn240Run" class="btn btn-primary" disabled>Validar CNAB 240</button>
         </div>
         <p id="cn240FileLabel" hidden></p>
       </div>
@@ -962,6 +993,7 @@
     <div class="card cn240-outcome" id="cn240Outcome">
       <h3 id="cn240Status" tabindex="-1"></h3>
       <p id="cn240Explanation"></p>
+      <p id="cn240ParamResult"></p>
       <p id="cn240Meta"></p>
       <p id="cn240PrintMeta"></p>
     </div>
@@ -969,7 +1001,7 @@
       <div class="sum-card s-lines"><div class="sum-value" id="cn240CountRecords"></div><div class="sum-label">Registros</div></div>
       <div class="sum-card s-total"><div class="sum-value" id="cn240CountBatches"></div><div class="sum-label">Lotes</div></div>
       <div class="sum-card s-total"><div class="sum-value" id="cn240CountTitles"></div><div class="sum-label">Títulos</div></div>
-      <div class="sum-card s-error"><div class="sum-value" id="cn240CountErrors"></div><div class="sum-label">Erros de layout</div></div>
+      <div class="sum-card s-error"><div class="sum-value" id="cn240CountErrors"></div><div class="sum-label">Erros encontrados</div></div>
     </div>
     <div class="results-toolbar cn240-tools">
       <div class="results-title">Relatório de validação</div>
@@ -4061,12 +4093,15 @@ const CN240 = (() => {
     t:'Texto obrigatório',d:'Data válida (DDMMAAAA)',o:'Data válida (DDMMAAAA) ou zeros'};
   const split = text => text.split(/\r\n|\r|\n/);
   const z = (n,width) => String(n).padStart(width,'0');
-  function validate(input) {
+  const companyKey=s=>s.trim().toUpperCase().replace(/ +/g,' ');
+  const documentKey=s=>s.trim().toUpperCase().replace(/[.\/\- ]/g,'');
+  function validate(input, params={}) {
     // The standard uses fixed positions. Do not trim, normalize, or drop interior blank records.
     const lines = split(input);
     if (lines.at(-1) === '') lines.pop();
     let line = '', row = 0, typ = 'Arquivo', mode = '', count = 0, matches = 0, errors = 0, partial = 0;
     let batch = null, done = false, titles = 0, details = 0;
+    let paramChecks=0, paramErrors=0;
     const issues = [];
     const at = (a,b) => line.slice(a-1,b);
     function record(ok, label, a, b, want, got=at(a,b), kind='ERRO', issueRow=row, issueType=typ) {
@@ -4089,6 +4124,27 @@ const CN240 = (() => {
       const blank = new RegExp(`^0{${w}}$`).test(raw);
       record((kind==='1' && cpf.test(raw) && !blank) || (kind==='2' && cnpj) || (kind==='0' && optional && blank),
         `Número de inscrição: ${label}`,start,end,'CPF numérico com zeros à esquerda, CNPJ de 14 caracteres ou zeros quando não informado');
+    }
+    function compare(key,a,b,label,normalize=s=>s.trim()) {
+      if (!params[key]) return;
+      paramChecks++;
+      const expectedValue=params[key], raw=at(a,b);
+      const ok=normalize(raw)===expectedValue;
+      if (!ok) paramErrors++;
+      record(ok,`Parâmetro · ${label}`,a,b,expectedValue,raw.trim());
+    }
+    function compareAccount(start) {
+      compare('agency',start,start+4,'Agência');
+      compare('agencyDV',start+5,start+5,'DV da agência',s=>s.trim().toUpperCase());
+      compare('account',start+6,start+17,'Conta');
+      compare('accountDV',start+18,start+18,'DV da conta',s=>s.trim().toUpperCase());
+      compare('combinedDV',start+19,start+19,'DV conjunto da agência/conta',s=>s.trim().toUpperCase());
+    }
+    function compareCompany(docEnd,accountStart,nameStart) {
+      compare('company',nameStart,nameStart+29,'Razão social / nome',companyKey);
+      compare('doc',19,docEnd,'CNPJ ou CPF',s=>at(18,18)==='1'?s.slice(-11):s.trim());
+      compare('agreement',docEnd+1,accountStart-1,'Código do convênio');
+      compareAccount(accountStart);
     }
     function closeTitle() {
       const t = batch && batch.title;
@@ -4117,7 +4173,7 @@ const CN240 = (() => {
         case '0': {
           record(row===1,'Posição do header',8,8,'Primeira linha',`Linha ${row}`);
           eq(4,7,'0000','Lote do header');
-          fields(HF); doc(18,19,32,'empresa');
+          fields(HF); doc(18,19,32,'empresa'); compareCompany(32,53,73);
           const bankName=at(103,132).trim().toUpperCase().replace(/\./g,'').replace(/ +/g,' ');
           record(['BANCO GUANABARA SA','BANCO GUANABARA S A','BANCO GUANABARA','GUANABARA'].includes(bankName),
             'Nome do banco',103,132,'BANCO GUANABARA S.A. (abreviações usuais aceitas)');
@@ -4135,7 +4191,7 @@ const CN240 = (() => {
           set(9,9,mode?[mode]:['R','T'],'Operação do lote','R = remessa / T = retorno, conforme header do arquivo');
           eq(10,11,'01','Serviço: cobrança');
           eq(14,16,'060','Versão do layout do lote de cobrança');
-          fields(HL); doc(18,19,33,'empresa');
+          fields(HL); doc(18,19,33,'empresa'); compareCompany(33,54,74);
           break;
         }
         case '3': {
@@ -4150,6 +4206,7 @@ const CN240 = (() => {
             else if (op==='T') record(RET_MOV.has(mov),'Código de movimento de retorno',16,17,'Código definido em C044');
           }
           if (seg==='P' || seg==='T') {
+            compareAccount(18); compare('wallet',58,58,'Carteira (código FEBRABAN)');
             closeTitle(); batch.title={seg,mov,row,pair:false,additional:false,seenR:false,seenX03:false};
             batch.titles++; titles++;
           } else if (!batch.title) {
@@ -4230,9 +4287,9 @@ const CN240 = (() => {
     }
     if (batch) { record(false,'Lote aberto no fim do arquivo',null,null,'Trailer de lote',batch.id); closeTitle(); }
     if (!done && lines.length) record(false,'Trailer do arquivo ausente',null,null,'Último registro com tipo 9','Não encontrado');
-    return {lines:lines.length,lots:count,titles,details,matches,errors,partial,issues,mode};
+    return {lines:lines.length,lots:count,titles,details,matches,errors,partial,issues,mode,paramChecks,paramErrors};
   }
-  async function open(file) {
+  async function open(file,params) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     if ((bytes[0]===0xff&&bytes[1]===0xfe)||(bytes[0]===0xfe&&bytes[1]===0xff)) {
       throw new Error('Arquivo UTF-16 não aceito. Exporte o arquivo conforme a codificação do convênio.');
@@ -4240,14 +4297,36 @@ const CN240 = (() => {
     let decoded;
     try { decoded=new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
     catch (_) { decoded=new TextDecoder('windows-1252').decode(bytes); }
-    return validate(decoded);
+    return validate(decoded,params);
   }
-  return {validate,open};
+  return {validate,open,companyKey,documentKey};
 })();
 
 (() => {
   const $ = (id) => document.getElementById(id);
   const fileInput=$('cn240File'), drop=$('cn240Drop'), run=$('cn240Run'), result=$('cn240Result'), message=$('cn240Message');
+  const paramForm=$('cn240Params');
+  const docInput=$('cn240Doc');
+  function updateDocValidity() {
+    const value=CN240.documentKey(docInput.value);
+    const ok=!docInput.value.trim() || /^([0-9]{11}|[A-Z0-9]{12}[0-9]{2})$/.test(value);
+    docInput.setCustomValidity(ok?'':'Informe um CPF com 11 dígitos ou um CNPJ de 14 caracteres, terminando em dois dígitos.');
+  }
+  function getParams() {
+    const data=Object.fromEntries(new FormData(paramForm));
+    data.company=CN240.companyKey(data.company);
+    data.doc=CN240.documentKey(data.doc);
+    data.agreement=data.agreement.trim();
+    for (const [key,width] of [['agency',5],['account',12]]) if(data[key]) data[key]=data[key].padStart(width,'0');
+    for (const key of ['agencyDV','accountDV','combinedDV']) data[key]=data[key].toUpperCase();
+    return data;
+  }
+  function invalidateParams() {
+    ++generation; last=null; run.disabled=!file; result.hidden=true;
+    tell(file?'Parâmetros alterados. Valide o arquivo para atualizar o resultado.':'');
+  }
+  paramForm.addEventListener('input',()=>{updateDocValidity(); invalidateParams();});
+  paramForm.addEventListener('reset',()=>{docInput.setCustomValidity(''); invalidateParams();});
   const issueCols=['tipoRegistro','linhaArquivo','posicao','campo','valorEsperado','valorEncontrado','status'];
   const issueLabels=['Registro','Linha','Posição','Campo','Esperado','Encontrado','Status'];
   const pageSize=25;
@@ -4324,12 +4403,16 @@ const CN240 = (() => {
   function report() {
     const r=last;
     const type=r.mode==='R'?'Remessa':r.mode==='T'?'Retorno':'Tipo não identificado';
-    const status=r.errors?'Erros de layout encontrados':r.partial?'Validação parcial':'Sem erros nas verificações aplicadas';
+    const layoutErrors=r.errors-r.paramErrors;
+    const status=r.paramErrors?(layoutErrors?'Erros de layout e divergências nos parâmetros':'Divergências nos parâmetros'):
+      r.errors?'Erros de layout encontrados':r.partial?'Validação parcial':'Sem erros nas verificações aplicadas';
+    const paramSummary=r.paramChecks?`Parâmetros: ${r.paramChecks.toLocaleString('pt-BR')} comparações, ${r.paramErrors.toLocaleString('pt-BR')} ${r.paramErrors===1?'divergência':'divergências'}.`:'Parâmetros: nenhuma comparação aplicada.';
     $('cn240Status').textContent=status;
     $('cn240Outcome').dataset.state=r.errors?'error':r.partial?'partial':'ok';
     $('cn240Explanation').textContent=r.errors?'Confira as ocorrências abaixo antes de usar o arquivo.':
       r.partial?'O arquivo tem segmentos opcionais cujos campos precisam de conferência manual.':
-      'Resultado de conferência estrutural. Não confirma aceitação pelo Banco Guanabara.';
+      'A conferência não confirma aceitação pelo Banco Guanabara.';
+    $('cn240ParamResult').textContent=paramSummary;
     $('cn240PrintMeta').textContent=`Operador: ${operadorNome} · Relatório gerado em: ${new Date().toLocaleString('pt-BR')} · Uso interno e confidencial`;
     $('cn240Meta').textContent=`${r.name} · ${type} · FEBRABAN v11.0 · Banco Guanabara (612)`;
     for (const [id,key] of [['Records','lines'],['Batches','lots'],['Titles','titles'],['Errors','errors']])
@@ -4341,12 +4424,16 @@ const CN240 = (() => {
     $('cn240Status').focus({preventScroll:true});
     $('cn240Outcome').scrollIntoView({block:'start'});
   }
-  run.addEventListener('click',async()=>{
+  paramForm.addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    updateDocValidity();
+    if (!paramForm.reportValidity()) return;
+    const params=getParams();
     const selected=file, token=++generation;
     if(!selected) return;
     run.disabled=true; last=null; result.hidden=true; tell('Lendo e conferindo o arquivo…');
     try {
-      const findings=await CN240.open(selected);
+      const findings=await CN240.open(selected,params);
       if (token!==generation) return;
       last={...findings,name:selected.name}; page=0;
       tell(''); report();
@@ -4362,7 +4449,7 @@ const CN240 = (() => {
     const lines=[['USO INTERNO / DADOS CONFIDENCIAIS'],['Validação estrutural CNAB 240 · FEBRABAN v11.0 · Banco Guanabara (612)'],
       ['Operador',operadorNome],['Gerado em',new Date().toLocaleString('pt-BR')],['Arquivo',last.name],
       ['Registros',last.lines,'Lotes',last.lots,'Títulos',last.titles,'Erros',last.errors,'Sem cobertura',last.partial],
-      ['Resultado',$('cn240Status').textContent],['Esta conferência não substitui a homologação do banco.'],
+      ['Resultado',$('cn240Status').textContent],['Comparações com parâmetros',last.paramChecks,'Divergências',last.paramErrors],['Esta conferência não substitui a homologação do banco.'],
       ['Registro','Linha','Posição','Campo','Esperado','Encontrado','Status'],...last.issues.map(i=>issueCols.map(k=>i[k]))];
     const safe=v=>csvSeguro(String(v??'').replace(/^([\t\r\n ]+)(?=[=+\-@])/,"'$1"));
     downloadCSV(lines.map(r=>r.map(safe).join(',')).join('\r\n'),`CNAB240_Validacao_${new Date().toISOString().slice(0,10)}.csv`);
