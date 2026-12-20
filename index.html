@@ -953,9 +953,9 @@
   <div class="card">
     <div class="card-header"><h3 id="cn240Title">Cobrança CNAB 240</h3></div>
     <div class="cn240-body">
-      <p class="cn240-intro">Ferramenta do Banco Guanabara · remessa e retorno no perfil do banco correspondente Santander (033).</p>
-      <p class="cn240-source"><a href="https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-cob240ptbr/26-11-09_122825_h7815_layout_cobranca_cnab_240_posicoes_padrao_santander_multibanco_out_2026_v_8_6_portugues.pdf" target="_blank" rel="noopener noreferrer">Manual do correspondente Santander H7815 v8.6 · Out/2026</a></p>
-      <aside class="cn240-notice"><strong>Validação de layout, não homologação.</strong> O CNAB 240 confere o código 033 nas posições 1–3. O CNAB 400 continua no padrão Guanabara (612). Antes de usar em produção, confirme o layout e os dados do convênio com o banco.</aside>
+      <p class="cn240-intro">Remessa e retorno do Banco Guanabara (612) · referência de layout: Santander H7815 v8.6 (banco correspondente).</p>
+      <p class="cn240-source"><a href="https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-cob240ptbr/26-11-09_122825_h7815_layout_cobranca_cnab_240_posicoes_padrao_santander_multibanco_out_2026_v_8_6_portugues.pdf" target="_blank" rel="noopener noreferrer">Referência de layout: manual Santander H7815 v8.6 · Out/2026</a></p>
+      <aside class="cn240-notice"><strong>Validação de layout, não homologação.</strong> O arquivo CNAB 240 deve trazer 612 (Banco Guanabara) nas posições 1–3 de cada registro. O manual do Santander, banco correspondente, é só uma referência de layout. Confirme o formato aceito e os dados do convênio com o banco antes de transmitir.</aside>
       <form id="cn240Params" class="cn240-params" autocomplete="off" aria-labelledby="cn240ParamsTitle">
         <div class="cn240-params-heading">
           <h4 id="cn240ParamsTitle">Parâmetros de validação</h4>
@@ -965,7 +965,7 @@
         <div class="cn240-params-grid">
           <div class="field cn240-wide"><label for="cn240Company">Razão social / nome</label><input id="cn240Company" name="company" placeholder="Ex.: EMPRESA LTDA" maxlength="30" spellcheck="false"><span class="field-hint">Até 30 caracteres · headers do arquivo e do lote</span></div>
           <div class="field cn240-wide"><label for="cn240Doc">CNPJ ou CPF</label><input id="cn240Doc" name="doc" placeholder="Com ou sem pontuação" maxlength="18" spellcheck="false" autocapitalize="characters"><span class="field-hint">Aceita CNPJ alfanumérico · headers do arquivo e do lote</span></div>
-          <div class="field cn240-wide"><label for="cn240Transmission">Código de transmissão</label><input id="cn240Transmission" name="transmission" placeholder="Conforme informado pelo Santander" maxlength="15" inputmode="numeric" pattern="[0-9]{15}"><span class="field-hint">15 dígitos · headers da remessa</span></div>
+          <div class="field cn240-wide"><label for="cn240Transmission">Código de transmissão</label><input id="cn240Transmission" name="transmission" placeholder="Conforme os dados do convênio" maxlength="15" inputmode="numeric" pattern="[0-9]{15}"><span class="field-hint">15 dígitos · headers da remessa</span></div>
           <div class="field cn240-wide"><label for="cn240Beneficiary">Código do beneficiário</label><input id="cn240Beneficiary" name="beneficiary" placeholder="Até 9 dígitos" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}"><span class="field-hint">9 posições · headers do retorno</span></div>
           <div class="field cn240-wide"><label for="cn240WalletR">Carteira na remessa</label><select id="cn240WalletR" name="walletR"><option value="">Não conferir carteira</option><option value="1">1 · Simples</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Simples rápida com registro</option><option value="6">6 · Caucionada rápida</option><option value="7">7 · Transferência sem devolução (descontinuada)</option><option value="8">8 · Cessão</option><option value="9">9 · Transferência com devolução</option><option value="B">B · Simples sem registro (pré-impresso / sem pré-impresso)</option></select><span class="field-hint">Segmento P · posição 58</span></div>
           <div class="field cn240-wide"><label for="cn240WalletT">Carteira no retorno</label><select id="cn240WalletT" name="walletT"><option value="">Não conferir carteira</option><option value="1">1 · Simples sem registro</option><option value="2">2 · Simples com registro</option><option value="3">3 · Caucionada</option><option value="4">4 · Descontada</option><option value="5">5 · Simples rápida com registro (pré-impresso)</option><option value="6">6 · Caucionada rápida</option><option value="7">7 · Transferência sem devolução (descontinuada)</option><option value="8">8 · Cessão</option><option value="9">9 · Transferência com devolução</option><option value="B">B · Simples sem registro (pré-impresso / sem pré-impresso)</option></select><span class="field-hint">Segmento T · posição 54</span></div>
@@ -990,7 +990,7 @@
     </div>
   </div>
   <section id="cn240Result" aria-labelledby="cn240Status" hidden>
-    <h2 id="cn240PrintHeader">Banco Guanabara · Relatório CNAB 240 · banco correspondente Santander (033)</h2>
+    <h2 id="cn240PrintHeader">Banco Guanabara (612) · Relatório CNAB 240 · referência de layout: Santander H7815 v8.6 (banco correspondente)</h2>
     <div class="card cn240-outcome" id="cn240Outcome">
       <h3 id="cn240Status" tabindex="-1"></h3>
       <p id="cn240Explanation"></p>
@@ -4003,9 +4003,9 @@ window.addEventListener('DOMContentLoaded', function() { registrarCamposBlur(); 
 setTimeout(registrarCamposBlur, 500);
 </script>
 <script>
-/* Layout de Cobrança Santander H7815 v8.6, Out/2026. Posições inclusivas, base 1. */
+/* Cobrança Banco Guanabara (612). Layout de referência: Santander H7815 v8.6, Out/2026. Posições inclusivas, base 1. */
 const CN240 = (() => {
-  const BANK='033', MAX_ISSUES=2000;
+  const BANK='612', BANK_NAME='BANCO GUANABARA', MAX_ISSUES=2000;
   const NUM=/^[0-9]+$/, ASCII=/^[\x20-\x7e]+$/, ALPHA=/^[\x20-\x60\x7b-\x7e]+$/;
   const UF='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
   const REM_MOV='01 02 04 05 06 07 08 09 10 11 12 15 16 17 18 31 47 48 49 65 66 67 98'.split(' ');
@@ -4162,7 +4162,7 @@ const CN240 = (() => {
       record(line.length===240,'Comprimento do registro',1,240,'240 posições',`${line.length} posições`);
       if(line.length!==240) continue;
       record(ASCII.test(line),'Caracteres do registro',1,240,'Somente caracteres ASCII imprimíveis, sem acentos','Caractere não aceito');
-      eq(1,3,BANK,'Código do banco no registro (Santander)');
+      eq(1,3,BANK,'Código do banco do arquivo (Guanabara)');
       if(done){record(false,'Registro após trailer do arquivo',8,8,'Fim do arquivo');continue;}
       if(row===1) eq(8,8,'0','Primeiro registro');
       switch(type) {
@@ -4170,7 +4170,7 @@ const CN240 = (() => {
           record(row===1,'Posição do header',8,8,'Primeira linha',`Linha ${row}`);
           eq(4,7,'0000','Lote do header'); fields(HF);
           const id=doc(17,18,32,'empresa'); compareCompany(17,18,73);
-          record(at(103,132).trim()==='BANCO SANTANDER','Nome do banco',103,132,'BANCO SANTANDER');
+          record(at(103,132).trim()===BANK_NAME,'Nome do banco do arquivo',103,132,BANK_NAME);
           set(143,143,['1','2'],'Tipo do arquivo','1 = remessa / 2 = retorno');
           eq(164,166,'040','Versão do layout do arquivo');
           if(row===1){
@@ -4208,7 +4208,7 @@ const CN240 = (() => {
           if(seg==='P'||seg==='T'){
             closeTitle(); batch.title={seg,mov,row,pair:false,extra:false,r:false,s2:false,sLines:new Set(),y:new Set(),discounts:new Set()};
             batch.titles++;titles++;checkAccount(18);compareAccount(18);
-            compare(seg==='P'?'walletR':'walletT',seg==='P'?58:54,seg==='P'?58:54,'Carteira Santander');
+            compare(seg==='P'?'walletR':'walletT',seg==='P'?58:54,seg==='P'?58:54,'Carteira');
           } else if(globalS) {
             record(!batch.title&&!batch.globalS,'Ordem do S comum ao movimento',14,14,'Um S entre o header do lote e o primeiro P');batch.globalS=true;
           } else if(!batch.title){
@@ -4233,7 +4233,7 @@ const CN240 = (() => {
             if(mov==='01') {
               set(59,59,['1','2','3'],'Forma de cadastramento');set(60,60,['1','2'],'Tipo de documento');eq(109,109,'N','Aceite');
               fields([[63,77,'t','Seu número na entrada'],[78,85,'d','Vencimento na entrada'],[110,117,'d','Emissão na entrada']]);
-              set(107,108,'02 04 12 13 17 20 31 32 33 97 98'.split(' '),'Espécie do boleto Santander');
+              set(107,108,'02 04 12 13 17 20 31 32 33 97 98'.split(' '),'Espécie do boleto (manual de referência)');
               set(118,118,['1','2','3','4','5','6'],'Código de juros');set(221,221,['0','1','2','3','9'],'Código de protesto');set(224,224,['1','2','3'],'Código de baixa');
               const start=at(110,117),end=at(78,85);
               if(date(start)&&date(end)) record(dateKey(end)>dateKey(start),'Vencimento após a emissão',78,85,'Data posterior à emissão');
@@ -4273,7 +4273,7 @@ const CN240 = (() => {
               if(t){record(!t.s2,'Repetição de S tipo 2',18,18,'Um S tipo 2 por título');t.s2=true;}
             }
           } else if(seg==='T') {
-            fields(T);doc(128,129,143,'pagador',true);set(54,54,WALLET_T.concat(mov==='03'?[' ','0']:[]),'Carteira Santander (Nota 5)');eq(126,127,'00','Moeda: real');
+            fields(T);doc(128,129,143,'pagador',true);set(54,54,WALLET_T.concat(mov==='03'?[' ','0']:[]),'Carteira (Nota 5 do manual de referência)');eq(126,127,'00','Moeda: real');
           } else if(seg==='U') fields(U);
           else if(seg==='Y'){
             const known=mode==='R'?['01','03','53','54','55']:mode==='T'?['03','04','56']:['01','03','04','53','54','55','56'];
@@ -4337,7 +4337,7 @@ const CN240 = (() => {
   }
   async function open(file,params) {
     const bytes=new Uint8Array(await file.arrayBuffer());
-    if((bytes[0]===0xff&&bytes[1]===0xfe)||(bytes[0]===0xfe&&bytes[1]===0xff)) throw new Error('Arquivo UTF-16 não aceito. Exporte o arquivo no padrão Santander.');
+    if((bytes[0]===0xff&&bytes[1]===0xfe)||(bytes[0]===0xfe&&bytes[1]===0xff)) throw new Error('Arquivo UTF-16 não aceito. Exporte o CNAB 240 como arquivo de texto de largura fixa, sem UTF-16.');
     // Decode 1:1 so even an invalid multibyte sequence does not shift positional checks unnoticed.
     return validate(new TextDecoder('windows-1252').decode(bytes),params);
   }
@@ -4454,7 +4454,7 @@ const CN240 = (() => {
       'A conferência local não confirma aceitação do arquivo pelo banco.';
     $('cn240ParamResult').textContent=paramSummary;
     $('cn240PrintMeta').textContent=`Operador: ${operadorNome} · Relatório gerado em: ${new Date().toLocaleString('pt-BR')} · Uso interno e confidencial`;
-    $('cn240Meta').textContent=`${r.name} · ${type} · ferramenta do Banco Guanabara · perfil do correspondente Santander H7815 v8.6 (033)`;
+    $('cn240Meta').textContent=`${r.name} · ${type} do Banco Guanabara (612) · referência de layout: Santander H7815 v8.6 (banco correspondente)`;
     for (const [id,key] of [['Records','lines'],['Batches','lots'],['Titles','titles'],['Errors','errors']])
       $('cn240Count'+id).textContent=r[key].toLocaleString('pt-BR');
     const total=r.errors+r.partial;
@@ -4486,7 +4486,7 @@ const CN240 = (() => {
   $('cn240Next').addEventListener('click',()=>{ if(last && (page+1)*pageSize<last.issues.length){page++;showRows();} });
   $('cn240Export').addEventListener('click',()=>{
     if(!last) return;
-    const lines=[['USO INTERNO / DADOS CONFIDENCIAIS'],['Ferramenta do Banco Guanabara · validação do layout do correspondente Santander H7815 v8.6 (033)'],
+    const lines=[['USO INTERNO / DADOS CONFIDENCIAIS'],['Arquivo CNAB 240 do Banco Guanabara (612) · referência de layout: Santander H7815 v8.6 (banco correspondente)'],
       ['Operador',operadorNome],['Gerado em',new Date().toLocaleString('pt-BR')],['Arquivo',last.name],
       ['Registros',last.lines,'Lotes',last.lots,'Títulos',last.titles,'Erros',last.errors,'Sem cobertura',last.partial],
       ['Resultado',$('cn240Status').textContent],['Comparações com parâmetros',last.paramChecks,'Divergências',last.paramErrors],['Esta conferência não substitui a homologação do banco.'],
